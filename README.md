@@ -30,5 +30,5 @@ Repositori ini dibuat untuk memenuhi Tugas Akhir mata kuliah Aplikasi Komputer. 
 - **Dokumen Akhir:** 
 - **File Pendukung:** [EMT Geometri Syhakreva.en](EMT%20Geometri%20Syhakreva.en)
 ### 8. Menggunakan EMT untuk Statistika
-- **Dokumen Akhir:** 
+- **Dokumen Akhir:** [EMT STATISTIKA SYHAKREVAA.pdf](EMT%20STATISTIKA%20SYHAKREVAA.pdf)
 - **File Pendukung:** [EMT STATISTIKA SYHAKREVA.en](EMT%20STATISTIKA%20SYHAKREVA.en)
