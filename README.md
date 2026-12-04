@@ -25,10 +25,10 @@ Repositori ini dibuat untuk memenuhi Tugas Akhir mata kuliah Aplikasi Komputer. 
 - **File Pendukung:** 
 ### 6. Menggunakan EMT untuk Kalkulus
 - **Dokumen Akhir:** 
-- **File Pendukung:** 
+- **File Pendukung:** [EMT kalkulus syhakrevaa.en](EMT%20kalkulus%20syhakrevaa.en)
 ### 7. Menggunakan EMT untuk Geometri
 - **Dokumen Akhir:** 
-- **File Pendukung:** 
+- **File Pendukung:** [EMT Geometri Syhakreva.en](EMT%20Geometri%20Syhakreva.en)
 ### 8. Menggunakan EMT untuk Statistika
 - **Dokumen Akhir:** 
-- **File Pendukung:** 
+- **File Pendukung:** [EMT STATISTIKA SYHAKREVA.en](EMT%20STATISTIKA%20SYHAKREVA.en)
