@@ -15,20 +15,20 @@ Repositori ini dibuat untuk memenuhi Tugas Akhir mata kuliah Aplikasi Komputer. 
 - **Dokumen Akhir:** [Pengenalan Cara Kerja EMT Syhakreva.pdf](Pengenalan%20Cara%20Kerja%20EMT%20Syhakreva.pdf)
 - **File Pendukung:** [EMT Pengenalan EMT Syhakreva.en](EMT%20Pengenalan%20EMT%20Syhakreva.en) | [Pengenalan EMT Syhakreva.tex](Pengenalan%20EMT%20Syhakreva.tex)
 ### 3. Penggunaan Software EMT untuk Aljabar
-- **Dokumen Akhir:** [EMT ALJABAR SYHAKREVA.pdf](EMT%20ALJABAR%20SYHAKREVA.pdf)
-- **File Pendukung:** [Notebook EMT (`.en`)](EMT%20ALJABAR%20SYHAKREVA.en) | [Kode LaTeX (`.tex`)](EMT%20ALJABAR%20SYHAKREVA.tex)
+- **Dokumen Akhir:** 
+- **File Pendukung:** 
 ### 4. Penggunaan Software EMT untuk Plot 2D
-- **Dokumen Akhir:** [EMT ALJABAR SYHAKREVA.pdf](EMT%20ALJABAR%20SYHAKREVA.pdf)
-- **File Pendukung:** [Notebook EMT (`.en`)](EMT%20ALJABAR%20SYHAKREVA.en) | [Kode LaTeX (`.tex`)](EMT%20ALJABAR%20SYHAKREVA.tex)
+- **Dokumen Akhir:** 
+- **File Pendukung:** 
 ### 5. Penggunaan Software EMT untuk Plot 3D
-- **Dokumen Akhir:** [EMT ALJABAR SYHAKREVA.pdf](EMT%20ALJABAR%20SYHAKREVA.pdf)
-- **File Pendukung:** [Notebook EMT (`.en`)](EMT%20ALJABAR%20SYHAKREVA.en) | [Kode LaTeX (`.tex`)](EMT%20ALJABAR%20SYHAKREVA.tex)
+- **Dokumen Akhir:** 
+- **File Pendukung:** 
 ### 6. Menggunakan EMT untuk Kalkulus
-- **Dokumen Akhir:** [EMT ALJABAR SYHAKREVA.pdf](EMT%20ALJABAR%20SYHAKREVA.pdf)
-- **File Pendukung:** [Notebook EMT (`.en`)](EMT%20ALJABAR%20SYHAKREVA.en) | [Kode LaTeX (`.tex`)](EMT%20ALJABAR%20SYHAKREVA.tex)
+- **Dokumen Akhir:** 
+- **File Pendukung:** 
 ### 7. Menggunakan EMT untuk Geometri
-- **Dokumen Akhir:** [EMT ALJABAR SYHAKREVA.pdf](EMT%20ALJABAR%20SYHAKREVA.pdf)
-- **File Pendukung:** [Notebook EMT (`.en`)](EMT%20ALJABAR%20SYHAKREVA.en) | [Kode LaTeX (`.tex`)](EMT%20ALJABAR%20SYHAKREVA.tex)
+- **Dokumen Akhir:** 
+- **File Pendukung:** 
 ### 8. Menggunakan EMT untuk Statistika
-- **Dokumen Akhir:** [EMT ALJABAR SYHAKREVA.pdf](EMT%20ALJABAR%20SYHAKREVA.pdf)
-- **File Pendukung:** [Notebook EMT (`.en`)](EMT%20ALJABAR%20SYHAKREVA.en) | [Kode LaTeX (`.tex`)](EMT%20ALJABAR%20SYHAKREVA.tex)
+- **Dokumen Akhir:** 
+- **File Pendukung:** 
