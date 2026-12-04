@@ -1,0 +1,1883 @@
+﻿% SYHAKREVA TITA ARSEFFA/25030630023
+% 
+% * Visualisasi dan Perhitungan Geometri dengan EMT
+% 
+% Euler menyediakan beberapa fungsi untuk melakukan visualisasi dan
+% perhitungan geometri, baik secara numerik maupun analitik (seperti
+% biasanya tentunya, menggunakan Maxima). Fungsi-fungsi untuk
+% visualisasi dan perhitungan geometeri tersebut disimpan di dalam file
+% program "geometry.e", sehingga file tersebut harus dipanggil sebelum
+% menggunakan fungsi-fungsi atau perintah-perintah untuk geometri.
+>load geometry
+Numerical and symbolic geometry.
+% ** Fungsi-fungsi Geometri
+% 
+% Fungsi-fungsi untuk Menggambar Objek Geometri:
+% 
+%   defaultd:=textheight()*1.5: nilai asli untuk parameter d
+%%   setPlotrange(x1,x2,y1,y2): menentukan rentang x dan y pada bidang koordinat
+%%   setPlotRange(r): pusat bidang koordinat (0,0) dan batas-batas sumbu-x dan y adalah -r sd r
+%%   plotPoint (P, "P"): menggambar titik P dan diberi label "P"
+%%   plotSegment (A,B, "AB", d): menggambar ruas garis AB, diberi label "AB" sejauh d
+%%   plotLine (g, "g", d): menggambar garis g diberi label "g" sejauh d
+%%   plotCircle (c,"c",v,d): Menggambar lingkaran c dan diberi label "c"
+%%   plotLabel (label, P, V, d): menuliskan label pada posisi P
+% 
+% Fungsi-fungsi Geometri Analitik (numerik maupun simbolik):
+% 
+%   turn(v, phi): memutar vektor v sejauh phi
+%%   turnLeft(v):   memutar vektor v ke kiri
+%%   turnRight(v):  memutar vektor v ke kanan
+%%   normalize(v): normal vektor v
+%%   crossProduct(v, w): hasil kali silang vektorv dan w.
+%%   lineThrough(A, B): garis melalui A dan B, hasilnya [a,b,c] sdh. ax+by=c.
+%%   lineWithDirection(A,v): garis melalui A searah vektor v
+%%   getLineDirection(g): vektor arah (gradien) garis g
+%%   getNormal(g): vektor normal (tegak lurus) garis g
+%%   getPointOnLine(g):  titik pada garis g
+%%   perpendicular(A, g):  garis melalui A tegak lurus garis g
+%%   parallel (A, g):  garis melalui A sejajar garis g
+%%   lineIntersection(g, h):  titik potong garis g dan h
+%%   projectToLine(A, g):   proyeksi titik A pada garis g
+%%   distance(A, B):  jarak titik A dan B
+%%   distanceSquared(A, B):  kuadrat jarak A dan B
+%%   quadrance(A, B): kuadrat jarak A dan B
+%%   areaTriangle(A, B, C):  luas segitiga ABC
+%%   computeAngle(A, B, C):   besar sudut <ABC
+%%   angleBisector(A, B, C): garis bagi sudut <ABC
+%%   circleWithCenter (A, r): lingkaran dengan pusat A dan jari-jari r
+%%   getCircleCenter(c):  pusat lingkaran c
+%%   getCircleRadius(c):  jari-jari lingkaran c
+%%   circleThrough(A,B,C):  lingkaran melalui A, B, C
+%%   middlePerpendicular(A, B): titik tengah AB
+%%   lineCircleIntersections(g, c): titik potong garis g dan lingkran c
+%%   circleCircleIntersections (c1, c2):  titik potong lingkaran c1 dan c2
+%%   planeThrough(A, B, C):  bidang melalui titik A, B, C
+% 
+% Fungsi-fungsi Khusus Untuk Geometri Simbolik:
+% 
+%   getLineEquation (g,x,y): persamaan garis g dinyatakan dalam x dan y
+%%   getHesseForm (g,x,y,A): bentuk Hesse garis g dinyatakan dalam x dan y dengan titik A pada
+%%   sisi positif (kanan/atas) garis
+%%   quad(A,B): kuadrat jarak AB
+%%   spread(a,b,c): Spread segitiga dengan panjang sisi-sisi a,b,c, yakni sin(alpha)^2 dengan
+%%   alpha sudut yang menghadap sisi a.
+%%   crosslaw(a,b,c,sa): persamaan 3 quads dan 1 spread pada segitiga dengan panjang sisi a, b, c.
+%%   triplespread(sa,sb,sc): persamaan 3 spread sa,sb,sc yang memebntuk suatu segitiga
+%%   doublespread(sa): Spread sudut rangkap Spread 2*phi, dengan sa=sin(phi)^2 spread a.
+% 
+% ** Contoh 1: Luas, Lingkaran Luar, Lingkaran Dalam Segitiga
+% 
+% Untuk menggambar objek-objek geometri, langkah pertama adalah menentukan rentang sumbu-sumbu
+% koordinat. Semua objek geometri akan digambar pada satu bidang koordinat, sampai didefinisikan
+% bidang koordinat yang baru.
+>setPlotRange(-0.5,2.5,-0.5,2.5); // mendefinisikan bidang koordinat baru 
+% Sekarang tentukan tiga titik dan buatlah plotnya (grafiknya).
+>A=[1,0]; plotPoint(A,"A"); // definisi dan gambar tiga titik
+>B=[0,1]; plotPoint(B,"B");
+>C=[2,2]; plotPoint(C,"C");
+% Kemudian tiga segmen (ruas garis).
+>plotSegment(A,B,"c"); // c=AB
+>plotSegment(B,C,"a"); // a=BC
+>plotSegment(A,C,"b"); // b=AC
+% Fungsi-fungsi geometri mencakup fungsi untuk membuat garis dan
+% lingkaran.
+%% Format untuk garis adalah [a,b,c], yang merepresentasikan garis dengan
+% persamaan ax+by=c.
+>lineThrough(B,C) // garis yang melalui B dan C
+[-1,  2,  2]
+% Hitung garis tegak lurus yang melalui titik A terhadap garis BC.
+>h=perpendicular(A,lineThrough(B,C)); // garis h tegak lurus BC melalui A
+% Dan titik potongnya dengan BC.
+>D=lineIntersection(h,lineThrough(B,C)); // D adalah titik potong h dan BC
+% Buat plotnya.
+>plotPoint(D,value=1); // koordinat D ditampilkan
+>aspect(1); plotSegment(A,D): // tampilkan semua gambar hasil plot...()
+ %image% EMT Geometri Syhakreva-001.png
+% Hitung luas ABC:
+% 
+% latex: L_{\triangle ABC}= \frac{1}{2}AD.BC.
+>norm(A-D)*norm(B-C)/2 // AD=norm(A-D), BC=norm(B-C)
+1.5
+% Bandingkan dengan rumus determinan
+>areaTriangle(A,B,C) // hitung luas segitiga langusng dengan fungsi
+1.5
+% Cara lain menghitung luas segitigas ABC:
+>distance(A,D)*distance(B,C)/2
+1.5
+% Sudut di C.
+>degprint(computeAngle(B,C,A))
+36°52'11.63''
+% Sekarang lingkaran luar dari segitiga tersebut.
+>c=circleThrough(A,B,C); // lingkaran luar segitiga ABC
+>R=getCircleRadius(c); // jari2 lingkaran luar 
+>O=getCircleCenter(c); // titik pusat lingkaran c 
+>plotPoint(O,"O"); // gambar titik "O"
+>plotCircle(c,"Lingkaran luar segitiga ABC"):
+ %image% EMT Geometri Syhakreva-002.png
+% Tampilkan koordinat titik pusat dan jari-jari lingkaran luar.
+>O, R
+[1.16667,  1.16667]
+1.17851130198
+% Sekarang akan digambar lingkaran dalam segitiga ABC. Titik pusat lingkaran dalam adalah
+% titik potong garis-garis bagi sudut.
+>l=angleBisector(A,C,B); // garis bagi <ACB
+>g=angleBisector(C,A,B); // garis bagi <CAB
+>P=lineIntersection(l,g) // titik potong kedua garis bagi sudut
+[0.86038,  0.86038]
+% Tambahkan semuanya ke dalam plot.
+>color(5); plotLine(l); plotLine(g); color(1); // gambar kedua garis bagi sudut
+>plotPoint(P,"P"); // gambar titik potongnya
+>r=norm(P-projectToLine(P,lineThrough(A,B))) // jari-jari lingkaran dalam
+0.509653732104
+>plotCircle(circleWithCenter(P,r),"Lingkaran dalam segitiga ABC"): // gambar lingkaran dalam
+ %image% EMT Geometri Syhakreva-003.png
+% ** Latihan
+% 
+% 1. Tentukan ketiga titik singgung lingkaran dalam dengan sisi-sisi
+% segitiga ABC.
+%% Ketiga titik singgung lingkaran dalam dengan sisi-sisi segitiga ABC
+% merupakan proyeksi tegak lurus titik pusat P ke masing-masing sisi
+% segitiga, yaitu titik T1(0.5, 0.5) pada sisi AB,titik T2(0.6325,
+% 1.3162) pada sisi BC, dan titik T3(1.3162, 0.6325) pada sisi AC, yang
+% dapat digambar menggunakan perintah T1 &= projectToLine(P,
+% lineThrough(A,B));2 &= projectToLine(P, lineThrough(B,C)); T3 &=
+% projectToLine(P,lineThrough(A,C));diikuti plotPoint untuk
+% masing-masing titik.
+% 
+% 2. Gambar segitiga dengan titik-titik sudut ketiga titik singgung
+% tersebut. Merupakan segitiga apakah itu?
+%% Segitiga yang dibentuk dengan menghubungkan ketiga titik singgung T1,
+% T2, dan T3 melalui perintah plotPolygon([T1, T2, T3]) merupakan
+% segitiga sama kaki lancip karena memiliki dua sisi yang sama panjang
+% (T1T2 = T1T3 = 0.8269 satuan dan T2T3 = 0.9670 satuan) serta ketiga
+% sudut dalamnya berukuran kurang dari 90 derajat.
+% 
+% 3. Hitung luas segitiga tersebut.
+%% Luas segitiga singgung dalam T1T2T3 yang dihitung dengan perintah
+% triangleArea(T1, T2, T3)adalah 3*(sqrt(10)-1)/20 atau sekitar 0.324
+% satuan luas.
+% 
+% 4. Tunjukkan bahwa garis bagi sudut yang ke tiga juga melalui titik
+% pusat lingkaran dalam.Garis bagi sudut yang ketiga (sudut C) juga
+% melalui titik pusat lingkaran dalam P karena jarak P ke sisi AB sama
+% dengan jarak P ke sisi AC (P pada garis bagi sudut A) dan jarak P ke
+% sisi AB juga sama dengan jarak P ke sisi BC (P pada garis bagi sudut
+% B), sehingga P berjarak sama terhadap sisi AC dan BC dan pasti dilalui
+% oleh garis bagi sudut C (dapat ditunjukkan pada grafik dengan perintah
+% g3 &= angleBisector(A, C, B); plotLine(g3);).
+% 
+% 5. Gambar jari-jari lingkaran dalam.
+%% Jari-jari lingkaran dalam segitiga ABC memiliki panjang r =
+% (2*sqrt(5)-sqrt(2))/6 atau sekitar 0.5097 satuan dan dapat digambar
+% sebagai ruas garis yang menghubungkan pusat lingkaran dalam P dengan
+% ketiga titik singgungnya menggunakan perintah plotSegment(P, T1);
+% plotSegment(P, T2);
+%% plotSegment(P, T3);.
+% 
+% 6. Hitung luas lingkaran luar dan luas lingkaran dalam segitiga ABC.
+% Adakah hubungan antara luas kedua lingkaran tersebut dengan luas
+% segitiga ABC?
+%% Luas lingkaran luar segitiga ABC adalah (25/18)*pi atau sekitar 4.3633
+% satuan luas dan luas lingkaran dalamnya adalah ((11-2*sqrt(10))/18)*pi
+% atau sekitar 0.8160 satuan luas; kedua luas lingkaran ini tidak
+% memiliki rumus penjumlahan langsung untuk menghasilkan luas segitiga
+% ABC
+%% (L = 1.5 satuan luas), tetapi keduanya terhubung dengan luas segitiga
+% melalui jari-jari masing-masing (L = s*r dan L = a*b*c/(4*R)) serta
+% memenuhi ketaksamaan Euler bahwa luas lingkaran luar selalu minimal
+% empat kali luas lingkaran dalam (L_luar/L_dalam = 5.35 > 4).
+% 
+% 
+% 
+% * Contoh 2: Geometri Smbolik
+% 
+% Kita dapat menghitung geometri eksak dan simbolik menggunakan Maxima.
+%% File geometry.e menyediakan fungsi yang sama (dan lebih banyak lagi)
+% di dalam Maxima. Namun, sekarang kita dapat menggunakan komputasi
+% simbolik.
+>A &= [1,0]; B &= [0,1]; C &= [2,2]; // menentukan tiga titik A, B, C
+% Fungsi-fungsi untuk garis dan lingkaran bekerja sama seperti
+% fungsi-fungsi Euler,tetapi menyediakan komputasi simbolik.
+>c &= lineThrough(B,C) // c=BC
+
+                             [- 1, 2, 2]
+
+% Kita bisa mendapatkan persamaan untuk sebuah garis dengan mudah.
+>$getLineEquation(c,x,y), $solve(%,y) | expand // persamaan garis c
+ %image% EMT Geometri Syhakreva-004.png
+% // latex: 2\,y-x=2
+ %image% EMT Geometri Syhakreva-005.png
+% // latex: \left[ y=\frac{x}{2}+1 \right] 
+>$getLineEquation(lineThrough([x1,y1],[x2,y2]),x,y), $solve(%,y) // persamaan garis melalui(x1, y1) dan (x2, y2)
+ %image% EMT Geometri Syhakreva-006.png
+% // latex: x\,\left({\it y_1}-{\it y_2}\right)+\left({\it x_2}-{\it x_1}  \right)\,y={\it x_1}\,\left({\it y_1}-{\it y_2}\right)+\left(  {\it x_2}-{\it x_1}\right)\,{\it y_1}
+ %image% EMT Geometri Syhakreva-007.png
+% // latex: \left[ y=\frac{-\left({\it x_1}-x\right)\,{\it y_2}-\left(x-  {\it x_2}\right)\,{\it y_1}}{{\it x_2}-{\it x_1}} \right] 
+>$getLineEquation(lineThrough(A,[x1,y1]),x,y) // persamaan garis melalui A dan (x1, y1)
+ %image% EMT Geometri Syhakreva-008.png
+% // latex: \left({\it x_1}-1\right)\,y-x\,{\it y_1}=-{\it y_1}
+>h &= perpendicular(A,lineThrough(B,C)) // h melalui A tegak lurus BC
+
+                              [2, 1, 2]
+
+>Q &= lineIntersection(c,h) // Q titik potong garis c=BC dan h
+
+                                 2  6
+                                [-, -]
+                                 5  5
+
+>$projectToLine(A,lineThrough(B,C)) // proyeksi A pada BC
+ %image% EMT Geometri Syhakreva-009.png
+% // latex: \left[ \frac{2}{5} , \frac{6}{5} \right] 
+>$distance(A,Q) // jarak AQ
+ %image% EMT Geometri Syhakreva-010.png
+% // latex: \frac{3}{\sqrt{5}}
+>cc &= circleThrough(A,B,C); $cc // (titik pusat dan jari-jari) lingkaran melalui A, B, C
+ %image% EMT Geometri Syhakreva-011.png
+% // latex: \left[ \frac{7}{6} , \frac{7}{6} , \frac{5}{3\,\sqrt{2}} \right] 
+>r&=getCircleRadius(cc); $r , $float(r) // tampilkan nilai jari-jari
+ %image% EMT Geometri Syhakreva-012.png
+% // latex: \frac{5}{3\,\sqrt{2}}
+ %image% EMT Geometri Syhakreva-013.png
+% // latex: 1.178511301977579
+>$computeAngle(A,C,B) // nilai <ACB
+ %image% EMT Geometri Syhakreva-014.png
+% // latex: \arccos \left(\frac{4}{5}\right)
+>$solve(getLineEquation(angleBisector(A,C,B),x,y),y)[1] // persamaan garis bagi <ACB
+ %image% EMT Geometri Syhakreva-015.png
+% // latex: y=x
+>P &= lineIntersection(angleBisector(A,C,B),angleBisector(C,B,A)); $P // titik potong 2 garis bagi sudut
+ %image% EMT Geometri Syhakreva-016.png
+% // latex: \left[ \frac{\sqrt{2}\,\sqrt{5}+2}{6} , \frac{\sqrt{2}\,\sqrt{5}+2  }{6} \right] 
+>P() // hasilnya sama dengan perhitungan sebelumnya
+[0.86038,  0.86038]
+% ** Perpotongan Garis dan Lingkaran
+% 
+% Tentu saja, kita juga dapat mencari perpotongan antara garis dengan
+% lingkaran, serta antara lingkaran dengan lingkaran.
+>A &:= [1,0]; c=circleWithCenter(A,4);
+>B &:= [1,2]; C &:= [2,1]; l=lineThrough(B,C);
+>setPlotRange(5); plotCircle(c); plotLine(l);
+% Perpotongan antara sebuah garis dengan sebuah lingkaran menghasilkan
+% dua titik dan jumlah titik potongnya.
+>{P1,P2,f}=lineCircleIntersections(l,c);
+>P1, P2, f
+[4.64575,  -1.64575]
+[-0.645751,  3.64575]
+2
+>plotPoint(P1); plotPoint(P2):
+ %image% EMT Geometri Syhakreva-017.png
+% Sama seperti di Maxima.
+>c &= circleWithCenter(A,4) // lingkaran dengan pusat A jari-jari 4
+
+                              [1, 0, 4]
+
+>l &= lineThrough(B,C) // garis l melalui B dan C
+
+                              [1, 1, 3]
+
+>$lineCircleIntersections(l,c) | radcan, // titik potong lingkaran c dan garis l
+ %image% EMT Geometri Syhakreva-018.png
+% // latex: \left[ \left[ \sqrt{7}+2 , 1-\sqrt{7} \right]  , \left[ 2-\sqrt{7}   , \sqrt{7}+1 \right]  \right] 
+% 
+% Akan ditunjukkan bahwa sudut-sudut yang menghadap bsuusr yang sama adalah sama besar.
+>C=A+normalize([-2,-3])*4; plotPoint(C); plotSegment(P1,C); plotSegment(P2,C);
+>degprint(computeAngle(P1,C,P2))
+69°17'42.68''
+>C=A+normalize([-4,-3])*4; plotPoint(C); plotSegment(P1,C); plotSegment(P2,C);
+>degprint(computeAngle(P1,C,P2))
+69°17'42.68''
+>insimg;
+ %image% EMT Geometri Syhakreva-019.png
+% ** Garis Sumbu
+% 
+% Berikut adalah langkah-langkah menggambar garis sumbu ruas garis AB:
+% 
+% 1. Gambar lingkaran dengan pusat A melalui B.
+%% 2. Gambar lingkaran dengan pusat B melalui A.
+%% 3. Tarik garis melallui kedua titik potong kedua lingkaran tersebut. Garis ini merupakan
+% garis sumbu (melalui titik tengah dan tegak lurus) AB.
+>A=[2,2]; B=[-1,-2];
+>c1=circleWithCenter(A,distance(A,B));
+>c2=circleWithCenter(B,distance(A,B));
+>{P1,P2,f}=circleCircleIntersections(c1,c2);
+>l=lineThrough(P1,P2);
+>setPlotRange(5); plotCircle(c1); plotCircle(c2);
+>plotPoint(A); plotPoint(B); plotSegment(A,B); plotLine(l):
+ %image% EMT Geometri Syhakreva-020.png
+% 
+% Berikutnya, kita lakukan hal yang sama di Maxima dengan koordinat
+% umum.
+>A &= [a1,a2]; B &= [b1,b2];
+>c1 &= circleWithCenter(A,distance(A,B));
+>c2 &= circleWithCenter(B,distance(A,B));
+>P &= circleCircleIntersections(c1,c2); P1 &= P[1]; P2 &= P[2];
+% Persamaan untuk titik potongnya cukup rumit. Namun, kita dapat
+% menyederhanakannya jika kita menyelesaikannya untuk y.
+>g &= getLineEquation(lineThrough(P1,P2),x,y);
+>$solve(g,y)
+ %image% EMT Geometri Syhakreva-021.png
+% // latex: \left[ y=\frac{-\left(2\,{\it b_1}-2\,{\it a_1}\right)\,x+{\it b_2}  ^2+{\it b_1}^2-{\it a_2}^2-{\it a_1}^2}{2\,{\it b_2}-2\,{\it a_2}}   \right] 
+% Ini memang sama dengan garis sumbu (garis tegak lurus tengah), yang
+% dihitung dengan cara yang sama sekali berbeda.
+>$solve(getLineEquation(middlePerpendicular(A,B),x,y),y)
+ %image% EMT Geometri Syhakreva-022.png
+% // latex: \left[ y=\frac{-\left(2\,{\it b_1}-2\,{\it a_1}\right)\,x+{\it b_2}  ^2+{\it b_1}^2-{\it a_2}^2-{\it a_1}^2}{2\,{\it b_2}-2\,{\it a_2}}   \right] 
+>h &=getLineEquation(lineThrough(A,B),x,y);
+>$solve(h,y)
+ %image% EMT Geometri Syhakreva-023.png
+% // latex: \left[ y=\frac{\left({\it b_2}-{\it a_2}\right)\,x-{\it a_1}\,  {\it b_2}+{\it a_2}\,{\it b_1}}{{\it b_1}-{\it a_1}} \right] 
+% Perhatikan hasil kali gradien garis g dan h adalah:
+% 
+% latex: \frac{-(b_1-a_1)}{(b_2-a_2)}\times \frac{(b_2-a_2)}{(b_1-a_1)} = -1.
+% 
+% Artinya kedua garis tegak lurus.
+>
+% * Contoh 3: Rumus Heron
+% 
+% Rumus Heron menyatakan bahwa luas segitiga dengan panjang sisi-sisi a, b dan c adalah:
+% 
+% latex: L = \sqrt{s(s-a)(s-b)(s-c)}\quad \text{ dengan } s=(a+b+c)/2,
+% 
+% atau bisa ditulis dalam bentuk lain:
+% 
+% latex: L = \frac{1}{4}\sqrt{(a+b+c)(b+c-a)(a+c-b)(a+b-c)}
+% 
+% Untuk membuktikan hal ini kita misalkan C(0,0), B(a,0) dan A(x,y), b=AC, c=AB. Luas segitiga
+% ABC adalah
+% 
+% latex: L_{\triangle ABC}=\frac{1}{2}a\times y.
+% 
+% Nilai y didapat dengan menyelesaikan sistem persamaan:
+% 
+% latex: x^2+y^2=b^2, \quad (x-a)^2+y^2=c^2.
+>setPlotRange(-1,10,-1,8); plotPoint([0,0], "C(0,0)"); plotPoint([5.5,0], "B(a,0)");  ...
+> plotPoint([7.5,6], "A(x,y)");
+>plotSegment([0,0],[5.5,0], "a",25); plotSegment([5.5,0],[7.5,6],"c",15);  ...
+>plotSegment([0,0],[7.5,6],"b",25); 
+>plotSegment([7.5,6],[7.5,0],"t=y",25):
+ %image% EMT Geometri Syhakreva-024.png
+>&assume(a>0); sol &= solve([x^2+y^2=b^2,(x-a)^2+y^2=c^2],[x,y])
+
+                                  []
+
+% Ekstrak solusi y (atau keluarkan penyelesaian y).
+>ysol &= y with sol[2][2]; $'y=sqrt(factor(ysol^2))
+Maxima said:
+part: invalid index of list or matrix.
+ -- an error. To debug this try: debugmode(true);
+
+Error in:
+ysol &= y with sol[2][2]; $'y=sqrt(factor(ysol^2)) ...
+                        ^
+% Kita mendapatkan formula Heron.
+>function H(a,b,c) &= sqrt(factor((ysol*a/2)^2)); $'H(a,b,c)=H(a,b,c)
+ %image% EMT Geometri Syhakreva-025.png
+% // latex: H\left(a , b , \left[ 1 , 0 , 4 \right] \right)=\frac{a\,\left|   {\it ysol}\right| }{2}
+>$'Luas=H(2,5,6) // luas segitiga dengan panjang sisi-sisi 2, 5, 6
+ %image% EMT Geometri Syhakreva-026.png
+% // latex: {\it Luas}=\left| {\it ysol}\right| 
+% Tentu saja, setiap segitiga siku-siku merupakan kasus yang sudah
+% dikenal luas.
+>H(3,4,5) //luas segitiga siku-siku dengan panjang sisi 3, 4, 5
+Variable or function ysol not found.
+Try "trace errors" to inspect local variables after errors.
+H:
+    useglobal; return a*abs(ysol)/2 
+Error in:
+H(3,4,5) //luas segitiga siku-siku dengan panjang sisi 3, 4, 5 ...
+        ^
+% Dan juga jelas bahwa ini adalah segitiga dengan luas maksimum yang
+% memiliki dua sisi dengan panjang 3 dan 4.
+>aspect (1.5); plot2d(&H(3,4,x),1,7): // Kurva luas segitiga sengan panjang sisi 3, 4, x (1<= x <=7)
+Variable or function ysol not found.
+Error in expression: 3*abs(ysol)/2
+ %ploteval:
+    y0=f$(x[1],args());
+adaptiveevalone:
+    s=%ploteval(g$,t;args());
+Try "trace errors" to inspect local variables after errors.
+plot2d:
+    dw/n,dw/n^2,dw/n,auto;args());
+% Kasus umumnya juga berhasil.
+>$solve(diff(H(a,b,c)^2,c)=0,c)
+Maxima said:
+diff: second argument must be a variable; found [1,0,4]
+ -- an error. To debug this try: debugmode(true);
+
+Error in:
+ $solve(diff(H(a,b,c)^2,c)=0,c) ...
+                              ^
+% Sekarang mari kita cari himpunan semua titik di mana b+c=d untuk suatu
+% konstanta d. Sudah diketahui secara luas bahwa ini adalah sebuah
+% elips.
+>s1 &= subst(d-c,b,sol[2]); $s1
+Maxima said:
+part: invalid index of list or matrix.
+ -- an error. To debug this try: debugmode(true);
+
+Error in:
+s1 &= subst(d-c,b,sol[2]); $s1 ...
+                         ^
+% Buat fungsi untuk ini.
+>function fx(a,c,d) &= rhs(s1[1]); $fx(a,c,d), function fy(a,c,d) &= rhs(s1[2]); $fy(a,c,d)
+ %image% EMT Geometri Syhakreva-027.png
+% // latex: 0
+ %image% EMT Geometri Syhakreva-028.png
+% // latex: 0
+% Sekarang kita dapat menggambar himpunan tersebut. Sisi b bervariasi
+% dari 1 hingga 4. Sudah diketahui secara luas bahwa kita akan
+% mendapatkan sebuah elips.
+>aspect(1); plot2d(&fx(3,x,5),&fy(3,x,5),xmin=1,xmax=4,square=1):
+ %image% EMT Geometri Syhakreva-029.png
+% Kita dapat memeriksa persamaan umum untuk elips ini, yaitu
+% 
+% latex: \frac{(x-x_m)^2}{u^2}+\frac{(y-y_m)}{v^2}=1,
+% %image% EMT Geometri Syhakreva-030.png
+% // latex: \frac{(x-x_m)^2}{u^2}+\frac{(y-y_m)}{v^2}=1,
+% 
+% di mana (x_m, y_m) adalah titik pusatnya, dan u serta v adalah
+% setengah sumbunya (semi-aksinya).
+>$ratsimp((fx(a,c,d)-a/2)^2/u^2+fy(a,c,d)^2/v^2 with [u=d/2,v=sqrt(d^2-a^2)/2])
+ %image% EMT Geometri Syhakreva-031.png
+% // latex: \frac{a^2}{d^2}
+% Kita melihat bahwa tinggi, dan dengan demikian luas segitiga tersebut,
+% mencapai nilai maksimum pada x=0. Oleh karena itu, luas segitiga
+% dengan a+b+c=d akan maksimum jika segitiga tersebut sama sisi. Kita
+% ingin menurunkan hasil ini secara analitik.
+>eqns &= [diff(H(a,b,d-(a+b))^2,a)=0,diff(H(a,b,d-(a+b))^2,b)=0]; $eqns
+ %image% EMT Geometri Syhakreva-032.png
+% // latex: \left[ \frac{a\,{\it ysol}^2}{2}=0 , 0=0 \right] 
+% Kita mendapatkan beberapa nilai minimum, yang bersesuaian dengan
+% segitiga yang salah satu sisinya bernilai 0, serta solusi a=b=c=d/3.
+>$solve(eqns,[a,b])
+ %image% EMT Geometri Syhakreva-033.png
+% // latex: \left[ \left[ a=0 , b={\it \%r_1} \right]  \right] 
+% Ada juga metode Lagrange, yang memaksimalkan H(a,b,c)^2 terhadap
+% kendala a+b+c=d.
+>&solve([diff(H(a,b,c)^2,a)=la,diff(H(a,b,c)^2,b)=la, ...
+>   diff(H(a,b,c)^2,c)=la,a+b+c=d],[a,b,c,la])
+Maxima said:
+diff: second argument must be a variable; found [1,0,4]
+ -- an error. To debug this try: debugmode(true);
+
+Error in:
+... la,    diff(H(a,b,c)^2,c)=la,a+b+c=d],[a,b,c,la]) ...
+                                                     ^
+% 
+% Kita dapat membuat grafik dari situasi ini.
+>
+% Pertama, tentukan titik-titiknya di Maxima.
+>A &= at([x,y],sol[2]); $A
+Maxima said:
+part: invalid index of list or matrix.
+ -- an error. To debug this try: debugmode(true);
+
+Error in:
+A &= at([x,y],sol[2]); $A ...
+                     ^
+>B &= [0,0]; $B, C &= [a,0]; $C
+ %image% EMT Geometri Syhakreva-034.png
+% // latex: \left[ 0 , 0 \right] 
+ %image% EMT Geometri Syhakreva-035.png
+% // latex: \left[ a , 0 \right] 
+% Kemudian tentukan rentang plot, dan plot titik-titik tersebut.
+>setPlotRange(0,5,-2,3); ...
+>a=4; b=3; c=2; ...
+>plotPoint(mxmeval("B"),"B"); plotPoint(mxmeval("C"),"C"); ...
+>plotPoint(mxmeval("A"),"A"):
+Variable a1 not found!
+Use global variables or parameters for string evaluation.
+Error in Evaluate, superfluous characters found.
+Try "trace errors" to inspect local variables after errors.
+mxmeval:
+    return evaluate(mxm(s));
+Error in:
+... otPoint(mxmeval("C"),"C"); plotPoint(mxmeval("A"),"A"): ...
+                                                     ^
+% Plot segmen-segmen tersebut.
+>plotSegment(mxmeval("A"),mxmeval("C")); ...
+>plotSegment(mxmeval("B"),mxmeval("C")); ...
+>plotSegment(mxmeval("B"),mxmeval("A")):
+Variable a1 not found!
+Use global variables or parameters for string evaluation.
+Error in Evaluate, superfluous characters found.
+Try "trace errors" to inspect local variables after errors.
+mxmeval:
+    return evaluate(mxm(s));
+Error in:
+plotSegment(mxmeval("A"),mxmeval("C")); plotSegment(mxmeval("B ...
+                        ^
+% Hitung garis sumbu (perpendicular bisector) di Maxima.
+>h &= middlePerpendicular(A,B); g &= middlePerpendicular(B,C);
+% Dan titik pusat lingkaran luar tersebut.
+>U &= lineIntersection(h,g);
+% Kita mendapatkan rumus untuk jari-jari lingkaran luar (circumcircle).
+>&assume(a>0,b>0,c>0); $distance(U,B) | radcan
+ %image% EMT Geometri Syhakreva-036.png
+% // latex: \frac{\sqrt{{\it a_2}^2+{\it a_1}^2}\,\sqrt{{\it a_2}^2+{\it a_1}^2  -2\,a\,{\it a_1}+a^2}}{2\,\left| {\it a_2}\right| }
+% Mari kita tambahkan ini ke dalam plot.
+>plotPoint(U()); ...
+>plotCircle(circleWithCenter(mxmeval("U"),mxmeval("distance(U,C)"))):
+Variable a2 not found!
+Use global variables or parameters for string evaluation.
+Error in ^
+Error in expression: [a/2,(a2^2+a1^2-a*a1)/(2*a2)]
+Error in:
+plotPoint(U()); plotCircle(circleWithCenter(mxmeval("U"),mxmev ...
+             ^
+% Dengan menggunakan geometri, kita menurunkan rumus sederhana tersebut
+% 
+% latex: \frac{a}{\sin(\alpha)}=2r
+% %image% EMT Geometri Syhakreva-037.png
+% // latex: \frac{a}{\sin(\alpha)}=2r
+% 
+% untuk jari-jarinya. Kita dapat memeriksa apakah hal ini benar-benar
+% berlaku menggunakan Maxima. Maxima hanya akan memfaktorkannya jika
+% kita mengkuadratkannya.
+>$c^2/sin(computeAngle(A,B,C))^2  | factor
+ %image% EMT Geometri Syhakreva-038.png
+% // latex: \left[ \frac{{\it a_2}^2+{\it a_1}^2}{{\it a_2}^2} , 0 , \frac{16\,  \left({\it a_2}^2+{\it a_1}^2\right)}{{\it a_2}^2} \right] 
+>
+% * Contoh 4: Garis Euler dan Parabola
+% 
+% Garis Euler adalah garis yang ditentukan dari sembarang segitiga yang
+% bukan segitiga sama sisi. Garis ini merupakan garis pusat segitiga,
+% dan melewati beberapa titik penting yang ditentukan dari segitiga
+% tersebut, termasuk titik tinggi (orthocenter), titik pusat lingkaran
+% luar (circumcenter), titik berat (centroid), titik Exeter, dan titik
+% pusat lingkaran sembilan titik (nine-point circle) dari segitiga
+% tersebut.
+% 
+% Sebagai demonstrasi, kita menghitung dan memplot garis Euler pada
+% sebuah segitiga.
+% 
+% Pertama, kita mendefinisikan titik-titik sudut segitiga tersebut di
+% Euler. Kita menggunakan sebuah definisi yang terlihat di dalam
+% ekspresi simbolik.
+>A::=[-1,-1]; B::=[2,0]; C::=[1,2];
+% Untuk memplot objek-objek geometris, kita menyiapkan area plot, lalu
+% menambahkan titik-titik tersebut ke dalamnya. Semua plot objek
+% geometris akan ditambahkan ke dalam plot yang sedang aktif saat ini.
+>setPlotRange(3); plotPoint(A,"A"); plotPoint(B,"B"); plotPoint(C,"C");
+% Kita juga dapat menambahkan sisi-sisi segitiga tersebut.
+>plotSegment(A,B,""); plotSegment(B,C,""); plotSegment(C,A,""):
+ %image% EMT Geometri Syhakreva-039.png
+% Berikut adalah luas segitiga tersebut, dengan menggunakan rumus
+% determinan. Tentu saja, kita harus mengambil nilai mutlak dari hasil
+% ini.
+>$areaTriangle(A,B,C)
+ %image% EMT Geometri Syhakreva-040.png
+% // latex: -\frac{7}{2}
+% Kita dapat menghitung koefisien-koefisien dari sisi c.
+>c &= lineThrough(A,B)
+
+                            [- 1, 3, - 2]
+
+% Dan juga mendapatkan rumus untuk garis ini.
+>$getLineEquation(c,x,y)
+ %image% EMT Geometri Syhakreva-041.png
+% // latex: 3\,y-x=-2
+% Untuk bentuk normal Hesse (Hesse form), kita perlu menentukan sebuah
+% titik sedemikian rupa sehingga titik tersebut berada pada sisi positif
+% dari bentuk Hesse tersebut. Memasukkan titik tersebut akan
+% menghasilkan jarak positif ke garis.
+>$getHesseForm(c,x,y,C), $at(%,[x=C[1],y=C[2]])
+ %image% EMT Geometri Syhakreva-042.png
+% // latex: \frac{3\,y-x+2}{\sqrt{10}}
+ %image% EMT Geometri Syhakreva-043.png
+% // latex: \frac{7}{\sqrt{10}}
+% Sekarang kita menghitung lingkaran luar (circumcircle) dari segitiga
+% ABC.
+>LL &= circleThrough(A,B,C); $getCircleEquation(LL,x,y)
+ %image% EMT Geometri Syhakreva-044.png
+% // latex: \left(y-\frac{5}{14}\right)^2+\left(x-\frac{3}{14}\right)^2=\frac{  325}{98}
+>O &= getCircleCenter(LL); $O
+ %image% EMT Geometri Syhakreva-045.png
+% // latex: \left[ \frac{3}{14} , \frac{5}{14} \right] 
+% Plot lingkaran tersebut beserta titik pusatnya. `Cu` dan `U` bersifat
+% simbolik. Kita mengevaluasi ekspresi-ekspresi ini untuk Euler.
+>plotCircle(LL()); plotPoint(O(),"O"):
+ %image% EMT Geometri Syhakreva-046.png
+% Kita dapat menghitung titik potong garis-garis tinggi pada segitiga
+% ABC (titik tinggi) secara numerik dengan perintah berikut.
+>H &= lineIntersection(perpendicular(A,lineThrough(C,B)),...
+>  perpendicular(B,lineThrough(A,C))); $H
+ %image% EMT Geometri Syhakreva-047.png
+% // latex: \left[ \frac{11}{7} , \frac{2}{7} \right] 
+% Sekarang kita dapat menghitung garis Euler dari segitiga tersebut.
+>el &= lineThrough(H,O); $getLineEquation(el,x,y)
+ %image% EMT Geometri Syhakreva-048.png
+% // latex: -\frac{19\,y}{14}-\frac{x}{14}=-\frac{1}{2}
+% Tambahkan ke plot.
+>plotPoint(H(),"H"); plotLine(el(),"Garis Euler"):
+ %image% EMT Geometri Syhakreva-049.png
+% Titik berat (gravitational center/centroid) seharusnya berada pada
+% garis ini.
+>M &= (A+B+C)/3; $getLineEquation(el,x,y) with [x=M[1],y=M[2]]
+ %image% EMT Geometri Syhakreva-050.png
+% // latex: -\frac{1}{2}=-\frac{1}{2}
+>plotPoint(M(),"M"): // titik berat
+ %image% EMT Geometri Syhakreva-051.png
+% Teori memberi tahu kita bahwa MH = 2.MO. Kita perlu menyederhanakannya
+% dengan radcan untuk mencapai hasil ini.
+>$distance(M,H)/distance(M,O)|radcan
+ %image% EMT Geometri Syhakreva-052.png
+% // latex: 2
+% Fungsi-fungsi yang tersedia juga mencakup fungsi untuk sudut.
+>$computeAngle(A,C,B), degprint(%())
+ %image% EMT Geometri Syhakreva-053.png
+% // latex: \arccos \left(\frac{4}{\sqrt{5}\,\sqrt{13}}\right)
+60°15'18.43''
+% Persamaan untuk titik pusat lingkaran dalam (incircle) tidak terlalu
+% sederhana.
+>Q &= lineIntersection(angleBisector(A,C,B),angleBisector(C,B,A))|radcan; $Q
+ %image% EMT Geometri Syhakreva-054.png
+% // latex: \left[ \frac{\left(2^{\frac{3}{2}}+1\right)\,\sqrt{5}\,\sqrt{13}-15  \,\sqrt{2}+3}{14} , \frac{\left(\sqrt{2}-3\right)\,\sqrt{5}\,\sqrt{  13}+5\,2^{\frac{3}{2}}+5}{14} \right] 
+% Mari kita hitung juga ekspresi untuk jari-jari lingkaran dalam.
+>r &= distance(Q,projectToLine(Q,lineThrough(A,B)))|ratsimp; $r
+ %image% EMT Geometri Syhakreva-055.png
+% // latex: \frac{\sqrt{\left(-41\,\sqrt{2}-31\right)\,\sqrt{5}\,\sqrt{13}+115  \,\sqrt{2}+614}}{7\,\sqrt{2}}
+>LD &=  circleWithCenter(Q,r); // Lingkaran dalam
+% Mari kita tambahkan ini ke dalam plot.
+>color(5); plotCircle(LD()):
+ %image% EMT Geometri Syhakreva-056.png
+% ** Parabola
+% 
+% Selanjutnya akan dicari persamaan tempat kedudukan titik-titik yang berjarak sama ke titik C
+% dan ke garis AB.
+>p &= getHesseForm(lineThrough(A,B),x,y,C)-distance([x,y],C); $p='0
+ %image% EMT Geometri Syhakreva-057.png
+% // latex: \frac{3\,y-x+2}{\sqrt{10}}-\sqrt{\left(2-y\right)^2+\left(1-x  \right)^2}=0
+% Persamaan tersebut dapat digambar menjadi satu dengan gambar sebelumnya.
+>plot2d(p,level=0,add=1,contourcolor=6):
+ %image% EMT Geometri Syhakreva-058.png
+% Ini seharusnya berupa suatu fungsi tertentu, tetapi pemecah persamaan
+% bawaan Maxima hanya dapat menemukan solusinya jika kita mengkuadratkan
+% persamaan tersebut. Akibatnya, kita mendapatkan solusi palsu.
+>akar &= solve(getHesseForm(lineThrough(A,B),x,y,C)^2-distance([x,y],C)^2,y)
+
+        [y = - 3 x - sqrt(70) sqrt(9 - 2 x) + 26, 
+                              y = - 3 x + sqrt(70) sqrt(9 - 2 x) + 26]
+
+% Solusi pertama adalah
+% 
+% maxima: akar[1]
+% %image% EMT Geometri Syhakreva-059.png
+% // latex: y=-3\,x-\sqrt{70}\,\sqrt{9-2\,x}+26
+% 
+% Menambahkan solusi pertama ke dalam plot menunjukkan bahwa kurva
+% tersebut memang lintasan yang kita cari. Teori memberi tahu kita bahwa
+% kurva itu adalah sebuah parabola yang dirotasi (rotated parabola).
+>plot2d(&rhs(akar[1]),add=1):
+ %image% EMT Geometri Syhakreva-060.png
+>function g(x) &= rhs(akar[1]); $'g(x)= g(x)// fungsi yang mendefinisikan kurva di atas
+ %image% EMT Geometri Syhakreva-061.png
+% // latex: g\left(x\right)=-3\,x-\sqrt{70}\,\sqrt{9-2\,x}+26
+>T &=[-1, g(-1)]; // ambil sebarang titik pada kurva tersebut
+>dTC &= distance(T,C); $fullratsimp(dTC), $float(%) // jarak T ke C
+ %image% EMT Geometri Syhakreva-062.png
+% // latex: \sqrt{1503-54\,\sqrt{11}\,\sqrt{70}}
+ %image% EMT Geometri Syhakreva-063.png
+% // latex: 2.135605779339061
+>U &= projectToLine(T,lineThrough(A,B)); $U // proyeksi T pada garis AB 
+ %image% EMT Geometri Syhakreva-064.png
+% // latex: \left[ \frac{80-3\,\sqrt{11}\,\sqrt{70}}{10} , \frac{20-\sqrt{11}\,  \sqrt{70}}{10} \right] 
+>dU2AB &= distance(T,U); $fullratsimp(dU2AB), $float(%) // jatak T ke AB
+ %image% EMT Geometri Syhakreva-065.png
+% // latex: \sqrt{1503-54\,\sqrt{11}\,\sqrt{70}}
+ %image% EMT Geometri Syhakreva-066.png
+% // latex: 2.135605779339061
+% Ternyata jarak T ke C sama dengan jarak T ke AB. Coba Anda pilih titik T yang lain dan
+% ulangi perhitungan-perhitungan di atas untuk menunjukkan bahwa hasilnya juga sama.
+>
+% 
+% * Contoh 5: Trigonometri Rasional
+% 
+% Berikut adalah terjemahan dalam bahasa Indonesia untuk bagian
+% pengantar mengenai trigonometri rasional tersebut:
+% 
+% Hal ini terinspirasi dari ceramah N.J. Wildberger. Dalam bukunya
+% *"Divine Proportions"*, Wildberger mengusulkan untuk menggantikan
+% konsep klasik jarak dan sudut dengan *quadrance* (kuadrans) dan
+% *spread* (sebaran). Dengan menggunakan konsep-konsep ini, kita memang
+% dapat menghindari fungsi trigonometri dalam banyak contoh, dan tetap
+% bersifat "rasional".
+% 
+% Berikut ini, saya memperkenalkan konsep-konsep tersebut, dan
+% menyelesaikan beberapa soal. Saya menggunakan komputasi simbolik
+% Maxima di sini, yang menyembunyikan keunggulan utama dari trigonometri
+% rasional bahwa perhitungannya sebenarnya dapat dilakukan hanya dengan
+% kertas dan pensil. Anda dipersilakan untuk memeriksa hasilnya tanpa
+% bantuan komputer.
+% 
+% Intinya adalah komputasi rasional simbolik sering kali menghasilkan
+% bentuk yang sederhana. Sebaliknya, trigonometri klasik menghasilkan
+% bentuk trigonometri yang rumit, yang pada akhirnya hanya dapat
+% dievaluasi menjadi hampiran numerik saja.
+>load geometry;
+% Untuk pengenalan pertama, kita menggunakan segitiga siku-siku dengan
+% perbandingan Mesir yang terkenal, yaitu 3, 4, dan 5. Perintah-perintah
+% berikut adalah perintah Euler untuk memplot geometri bidang yang
+% terdapat di dalam berkas Euler `"geometry.e"`.
+>C&:=[0,0]; A&:=[4,0]; B&:=[0,3]; ...
+>setPlotRange(-1,5,-1,5); ...
+>plotPoint(A,"A"); plotPoint(B,"B"); plotPoint(C,"C"); ...
+>plotSegment(B,A,"c"); plotSegment(A,C,"b"); plotSegment(C,B,"a"); ...
+>insimg(30);
+ %image% EMT Geometri Syhakreva-067.png
+% Tentu,
+% 
+% latex: \sin(w_a)=\frac{a}{c},
+% %image% EMT Geometri Syhakreva-068.png
+% // latex: \sin(w_a)=\frac{a}{c},
+% 
+% di mana `wa` adalah sudut di titik A. Cara yang umum digunakan untuk
+% menghitung sudut ini adalah dengan mengambil invers dari fungsi sinus.
+% Hasilnya adalah sudut yang sulit dicerna, yang hanya dapat dicetak
+% secara hampiran.
+>wa := arcsin(3/5); degprint(wa)
+36°52'11.63''
+% Trigonometri rasional berusaha menghindari hal ini.
+% 
+% Konsep pertama dalam trigonometri rasional adalah *quadrance*
+% (kuadrans), yang menggantikan jarak. Pada dasarnya, nilai ini hanyalah
+% kuadrat dari jarak tersebut. Selanjutnya, a, b, dan c menyatakan nilai
+% *quadrance* dari sisi-sisi segitiga.
+% 
+% Dengan demikian, teorema Pythagoras cukup menjadi a + b = c.
+>a &= 3^2; b &= 4^2; c &= 5^2; &a+b=c
+
+                               25 = 25
+
+% Konsep kedua dalam trigonometri rasional adalah *spread* (sebaran).
+% *Spread* mengukur bukaan di antara dua garis. Nilainya adalah 0 jika
+% kedua garis tersebut sejajar, dan 1 jika kedua garis tersebut saling
+% tegak lurus. Nilai ini merupakan kuadrat dari sinus sudut antara kedua
+% garis tersebut.
+% 
+% *Spread* dari garis AB dan AC pada gambar di atas didefinisikan
+% sebagai
+% 
+% latex: s_a = \sin(\alpha)^2 = \frac{a}{c},
+% %image% EMT Geometri Syhakreva-069.png
+% // latex: s_a = \sin(\alpha)^2 = \frac{a}{c},
+% 
+% di mana a dan c adalah nilai *quadrance* dari sebarang segitiga
+% siku-siku dengan salah satu sudutnya berada di titik A.
+>sa &= a/c; $sa
+ %image% EMT Geometri Syhakreva-070.png
+% // latex: \frac{9}{25}
+% Tentu, ini lebih mudah dihitung daripada sudut. Namun, Anda kehilangan
+% sifat bahwa sudut-sudut dapat dijumlahkan dengan mudah.
+% 
+% Tentu saja, kita dapat mengonversi nilai hampiran kita untuk sudut
+% `wa` menjadi nilai *spread*, dan mencetaknya sebagai pecahan.
+>fracprint(sin(wa)^2)
+9/25
+% Hukum kosinus pada trigonometri klasik diterjemahkan menjadi "hukum
+% silang" (*cross law*) berikut ini.
+% 
+% latex: (c+b-a)^2 = 4 b c \, (1-s_a)
+% %image% EMT Geometri Syhakreva-071.png
+% // latex: (c+b-a)^2 = 4 b c \, (1-s_a)
+% 
+% Di sini, a, b, dan c adalah nilai *quadrance* dari sisi-sisi segitiga,
+% dan `sa` adalah nilai *spread* pada titik sudut A. Seperti biasa, sisi
+% a berhadapan langsung dengan titik sudut A.
+% 
+% Hukum-hukum ini telah diimplementasikan di dalam berkas `geometry.e`
+% yang sudah kita muat ke dalam Euler.
+>$crosslaw(aa,bb,cc,saa)
+ %image% EMT Geometri Syhakreva-072.png
+% // latex: \left[ \left({\it bb}-{\it aa}+\frac{7}{6}\right)^2 , \left(  {\it bb}-{\it aa}+\frac{7}{6}\right)^2 , \left({\it bb}-{\it aa}+  \frac{5}{3\,\sqrt{2}}\right)^2 \right] =\left[ \frac{14\,{\it bb}\,  \left(1-{\it saa}\right)}{3} , \frac{14\,{\it bb}\,\left(1-{\it saa}  \right)}{3} , \frac{5\,2^{\frac{3}{2}}\,{\it bb}\,\left(1-{\it saa}  \right)}{3} \right] 
+% Di kasus ini kita dapatkan
+>$crosslaw(a,b,c,sa)
+ %image% EMT Geometri Syhakreva-073.png
+% // latex: 1024=1024
+% Mari kita gunakan hukum silang ini untuk mencari nilai *spread* di
+% titik A. Untuk melakukannya, kita susun persamaan hukum silang untuk
+% nilai *quadrance* a, b, dan c, lalu menyelesaikannya untuk variabel
+% *spread* `sa` yang tidak diketahui.
+% 
+% Anda dapat mengerjakannya dengan tangan secara mudah, tetapi di sini
+% saya menggunakan Maxima. Tentu saja, kita akan mendapatkan hasil yang
+% sama seperti yang telah kita peroleh sebelumnya.
+>$crosslaw(a,b,c,x), $solve(%,x)
+ %image% EMT Geometri Syhakreva-074.png
+% // latex: 1024=1600\,\left(1-x\right)
+ %image% EMT Geometri Syhakreva-075.png
+% // latex: \left[ x=\frac{9}{25} \right] 
+% Kita sudah mengetahui hal ini sebelumnya. Definisi *spread* merupakan
+% kasus khusus dari hukum silang (*cross law*).
+% 
+% Kita juga dapat menyelesaikan persamaan ini untuk nilai a, b, dan c
+% secara umum. Hasilnya adalah sebuah rumus yang menghitung nilai
+% *spread* dari suatu sudut pada segitiga jika diketahui nilai
+% *quadrance* dari ketiga sisinya.
+>$solve(crosslaw(aa,bb,cc,x),x)
+ %image% EMT Geometri Syhakreva-076.png
+% // latex: \left[ \left[ \frac{168\,{\it bb}\,x+36\,{\it bb}^2+\left(-72\,  {\it aa}-84\right)\,{\it bb}+36\,{\it aa}^2-84\,{\it aa}+49}{36} ,   \frac{168\,{\it bb}\,x+36\,{\it bb}^2+\left(-72\,{\it aa}-84\right)  \,{\it bb}+36\,{\it aa}^2-84\,{\it aa}+49}{36} , \frac{15\,2^{\frac{  5}{2}}\,{\it bb}\,x+18\,{\it bb}^2+\left(-36\,{\it aa}-15\,2^{\frac{  3}{2}}\right)\,{\it bb}+18\,{\it aa}^2-15\,2^{\frac{3}{2}}\,{\it aa}  +25}{18} \right] =0 \right] 
+% Kita dapat membuat sebuah fungsi dari hasil tersebut. Fungsi semacam
+% itu sebenarnya sudah didefinisikan di dalam berkas `geometry.e` pada
+% Euler.
+>$spread(a,b,c)
+ %image% EMT Geometri Syhakreva-077.png
+% // latex: \frac{9}{25}
+% Sebagai contoh, kita dapat menggunakannya untuk menghitung sudut dari
+% sebuah segitiga dengan panjang sisi-sisi
+% 
+% $$a, \quad a, \quad \frac{4a}{7}$$
+% 
+% Hasilnya berupa bilangan rasional, yang tidak mudah didapatkan jika
+% kita menggunakan trigonometri klasik.
+>$spread(a,a,4*a/7)
+ %image% EMT Geometri Syhakreva-078.png
+% // latex: \frac{6}{7}
+% Ini adalah sudut dalam satuan derajat.
+>degprint(arcsin(sqrt(6/7)))
+67°47'32.44''
+% ** Contoh Lain
+% 
+% Sekarang, mari kita coba contoh yang lebih lanjut.
+% 
+% Kita tentukan tiga titik sudut dari sebuah segitiga sebagai berikut.
+>A&:=[1,2]; B&:=[4,3]; C&:=[0,4]; ...
+>setPlotRange(-1,5,1,7); ...
+>plotPoint(A,"A"); plotPoint(B,"B"); plotPoint(C,"C"); ...
+>plotSegment(B,A,"c"); plotSegment(A,C,"b"); plotSegment(C,B,"a"); ...
+>insimg;
+ %image% EMT Geometri Syhakreva-079.png
+% Dengan menggunakan teorema Pythagoras, jarak antara dua titik dapat
+% dihitung dengan mudah. Pertama-tama, saya akan menggunakan fungsi
+% `distance` dari berkas Euler untuk geometri. Fungsi `distance` ini
+% menggunakan geometri klasik.
+>$distance(A,B)
+ %image% EMT Geometri Syhakreva-080.png
+% // latex: \sqrt{10}
+% Euler juga memuat fungsi-fungsi untuk menghitung *quadrance* antara
+% dua titik.
+% 
+% Pada contoh berikut, karena c + b tidak sama dengan a, segitiga
+% tersebut bukanlah segitiga siku-siku.
+>c &= quad(A,B); $c, b &= quad(A,C); $b, a &= quad(B,C); $a,
+ %image% EMT Geometri Syhakreva-081.png
+% // latex: 10
+ %image% EMT Geometri Syhakreva-082.png
+% // latex: 5
+ %image% EMT Geometri Syhakreva-083.png
+% // latex: 17
+% Pertama, mari kita hitung sudut tradisionalnya. Fungsi `computeAngle`
+% menggunakan metode biasa yang didasarkan pada hasil kali titik (*dot
+% product*) dari dua vektor. Hasilnya berupa hampiran bilangan titik
+% mengambang (*floating point*).
+% 
+% latex: A=<1,2>\quad B=<4,3>,\quad C=<0,4>
+% %image% EMT Geometri Syhakreva-084.png
+% // latex: A=<1,2>\quad B=<4,3>,\quad C=<0,4>
+%% latex: \mathbf{a}=C-B=<-4,1>,\quad \mathbf{c}=A-B=<-3,-1>,\quad \beta=\angle ABC
+% %image% EMT Geometri Syhakreva-085.png
+% // latex: \mathbf{a}=C-B=<-4,1>,\quad \mathbf{c}=A-B=<-3,-1>,\quad \beta=\angle ABC
+%% latex: \mathbf{a}.\mathbf{c}=|\mathbf{a}|.|\mathbf{c}|\cos \beta
+% %image% EMT Geometri Syhakreva-086.png
+% // latex: \mathbf{a}.\mathbf{c}=|\mathbf{a}|.|\mathbf{c}|\cos \beta
+%% latex: \cos \angle ABC =\cos\beta=\frac{\mathbf{a}.\mathbf{c}}{|\mathbf{a}|.|\mathbf{c}|}=\frac{12-1}{\sqrt{17}\sqrt{10}}=\frac{11}{\sqrt{17}\sqrt{10}}
+% %image% EMT Geometri Syhakreva-087.png
+% // latex: \cos \angle ABC =\cos\beta=\frac{\mathbf{a}.\mathbf{c}}{|\mathbf{a}|.|\mathbf{c}|}=\frac{12-1}{\sqrt{17}\sqrt{10}}=\frac{11}{\sqrt{17}\sqrt{10}}
+>wb &= computeAngle(A,B,C); $wb, $(wb/pi*180)()
+ %image% EMT Geometri Syhakreva-088.png
+% // latex: \arccos \left(\frac{11}{\sqrt{10}\,\sqrt{17}}\right)
+32.4711922908
+% Dengan menggunakan pensil dan kertas, kita dapat melakukan hal yang
+% sama melalui hukum silang. Kita substitusikan nilai *quadrance* a, b,
+% dan c ke dalam hukum silang tersebut, lalu menyelesaikannya untuk
+% variabel x.
+>$crosslaw(a,b,c,x), $solve(%,x), //(b+c-a)^=4b.c(1-x)
+ %image% EMT Geometri Syhakreva-089.png
+% // latex: 4=200\,\left(1-x\right)
+ %image% EMT Geometri Syhakreva-090.png
+% // latex: \left[ x=\frac{49}{50} \right] 
+% Itulah tepatnya yang dilakukan oleh fungsi `spread` yang didefinisikan
+% di dalam `"geometry.e"`.
+>sb &= spread(b,a,c); $sb
+ %image% EMT Geometri Syhakreva-091.png
+% // latex: \frac{49}{170}
+% Maxima mendapatkan hasil yang sama menggunakan trigonometri biasa,
+% jika kita memaksanya. Sistem ini memang dapat menyederhanakan bentuk
+% `sin(arccos(...))` menjadi hasil pecahan. Sebagian besar siswa tidak
+% akan mampu melakukan hal ini.
+>$sin(computeAngle(A,B,C))^2
+ %image% EMT Geometri Syhakreva-092.png
+% // latex: \frac{49}{170}
+% Setelah kita mendapatkan nilai *spread* di titik B, kita dapat
+% menghitung tinggi h_a yang tegak lurus terhadap sisi a. Ingatlah bahwa
+% 
+% latex: s_b=\frac{h_a}{c}
+% %image% EMT Geometri Syhakreva-093.png
+% // latex: s_b=\frac{h_a}{c}
+% 
+% dengan definisi.
+>ha &= c*sb; $ha
+ %image% EMT Geometri Syhakreva-094.png
+% // latex: \frac{49}{17}
+% Gambar berikut dibuat menggunakan program geometri C.a.R., yang mampu
+% menggambar nilai *quadrance* dan *spread*.
+% 
+% image: (20) Rational_Geometry_CaR.png
+% 
+% Berdasarkan definisinya, panjang h_a adalah akar kuadrat dari nilai
+% *quadrance*-nya.
+>$sqrt(ha)
+ %image% EMT Geometri Syhakreva-095.png
+% // latex: \frac{7}{\sqrt{17}}
+% Sekarang kita dapat menghitung luas segitiga tersebut. Jangan lupa
+% bahwa kita sedang bekerja menggunakan *quadrance*!
+>$sqrt(ha)*sqrt(a)/2
+ %image% EMT Geometri Syhakreva-096.png
+% // latex: \frac{7}{2}
+% Rumus determinan yang biasa digunakan akan menghasilkan nilai yang
+% sama.
+>$areaTriangle(B,A,C)
+ %image% EMT Geometri Syhakreva-097.png
+% // latex: \frac{7}{2}
+% ** Rumus Heron
+% 
+% Sekarang, mari kita selesaikan masalah ini secara umum!
+>&remvalue(a,b,c,sb,ha);
+% Pertama-tama, kita menghitung nilai *spread* di titik B untuk sebuah
+% segitiga dengan sisi-sisi a, b, dan c. Kemudian kita menghitung
+% kuadrat dari luasnya (disebut "quadrea"), memfaktorkannya menggunakan
+% Maxima, dan kita akan mendapatkan rumus Heron yang terkenal.
+% 
+% Harus diakui, hal ini cukup sulit dilakukan jika hanya menggunakan
+% pensil dan kertas.
+>$spread(b^2,c^2,a^2), $factor(%*c^2*a^2/4)
+ %image% EMT Geometri Syhakreva-098.png
+% // latex: \frac{-c^4-\left(-2\,b^2-2\,a^2\right)\,c^2-b^4+2\,a^2\,b^2-a^4}{4  \,a^2\,c^2}
+ %image% EMT Geometri Syhakreva-099.png
+% // latex: \frac{\left(-c+b+a\right)\,\left(c-b+a\right)\,\left(c+b-a\right)\,  \left(c+b+a\right)}{16}
+% ** Aturan Tiga Spread (*The Triple Spread Rule*)
+% 
+% Kelemahan dari *spread* adalah nilainya tidak lagi dapat dijumlahkan
+% begitu saja seperti halnya sudut.
+% 
+% Namun, ketiga nilai *spread* dari sebuah segitiga memenuhi aturan
+% *"triple spread"* berikut ini.
+>&remvalue(sa,sb,sc); $triplespread(sa,sb,sc)
+ %image% EMT Geometri Syhakreva-100.png
+% // latex: \left({\it sc}+{\it sb}+{\it sa}\right)^2=2\,\left({\it sc}^2+  {\it sb}^2+{\it sa}^2\right)+4\,{\it sa}\,{\it sb}\,{\it sc}
+% Aturan ini berlaku untuk sembarang tiga sudut yang jumlahnya sama
+% dengan $180^\circ$.
+% 
+% latex: \alpha+\beta+\gamma=\pi
+% %image% EMT Geometri Syhakreva-101.png
+% // latex: \alpha+\beta+\gamma=\pi
+% 
+% Since the spreads of
+% 
+% latex: \alpha, \pi-\alpha
+% %image% EMT Geometri Syhakreva-102.png
+% // latex: \alpha, \pi-\alpha
+% 
+% are equal, the triple spread rule is also true, if
+% 
+% latex: \alpha+\beta=\gamma
+% %image% EMT Geometri Syhakreva-103.png
+% // latex: \alpha+\beta=\gamma
+% 
+% Since the spread of the negative angle is the same, the triple spread
+% rule also holds, if
+% 
+% latex: \alpha+\beta+\gamma=0
+% %image% EMT Geometri Syhakreva-104.png
+% // latex: \alpha+\beta+\gamma=0
+% 
+% Sebagai contoh, kita dapat menghitung nilai *spread* dari sudut
+% $60^\circ$. Hasilnya adalah $3/4$. Namun, persamaan tersebut juga
+% memiliki solusi kedua, di mana seluruh nilai *spread*-nya adalah $0$.
+>$solve(triplespread(x,x,x),x)
+ %image% EMT Geometri Syhakreva-105.png
+% // latex: \left[ x=\frac{3}{4} , x=0 \right] 
+% Nilai *spread* dari $90^\circ$ jelas adalah $1$. Jika dua sudut
+% berjumlah $90^\circ$, nilai *spread* keduanya memenuhi persamaan
+% aturan tiga *spread* (*triple spread equation*) dengan memasukkan $a,
+% b, 1$. Melalui perhitungan berikut, kita memperoleh hubungan $a + b =
+% 1$.
+>$triplespread(x,y,1), $solve(%,x)
+ %image% EMT Geometri Syhakreva-106.png
+% // latex: \left(y+x+1\right)^2=2\,\left(y^2+x^2+1\right)+4\,x\,y
+ %image% EMT Geometri Syhakreva-107.png
+% // latex: \left[ x=1-y \right] 
+% Karena nilai *spread* dari $180^\circ - t$ sama dengan nilai *spread*
+% dari $t$, rumus aturan tiga *spread* (*triple spread formula*) juga
+% tetap berlaku apabila salah satu sudut merupakan hasil penjumlahan
+% atau pengurangan dari dua sudut lainnya.
+% 
+% Dengan demikian, kita dapat mencari nilai *spread* dari sudut ganda
+% (*doubled angle*). Perhatikan bahwa di sini terdapat dua solusi lagi.
+% Kita jadikan hal ini sebagai sebuah fungsi.
+>$solve(triplespread(a,a,x),x), function doublespread(a) &= factor(rhs(%[1]))
+ %image% EMT Geometri Syhakreva-108.png
+% // latex: \left[ x=4\,a-4\,a^2 , x=0 \right] 
+
+                            - 4 (a - 1) a
+
+% ** Garis Bagi Sudut (*Angle Bisectors*)
+% 
+% Ini adalah situasi yang sudah kita ketahui sebelumnya.
+>C&:=[0,0]; A&:=[4,0]; B&:=[0,3]; ...
+>setPlotRange(-1,5,-1,5); ...
+>plotPoint(A,"A"); plotPoint(B,"B"); plotPoint(C,"C"); ...
+>plotSegment(B,A,"c"); plotSegment(A,C,"b"); plotSegment(C,B,"a"); ...
+>insimg;
+ %image% EMT Geometri Syhakreva-109.png
+% Mari kita hitung panjang garis bagi sudut di titik A. Namun, kali ini
+% kita ingin menyelesaikannya secara umum untuk a, b, c.
+>&remvalue(a,b,c);
+% Jadi, pertama-tama kita menghitung nilai *spread* dari sudut yang
+% dibagi dua di titik A menggunakan rumus aturan tiga *spread*.
+% 
+% Permasalahan pada rumus ini muncul kembali. Rumus tersebut
+% menghasilkan dua solusi. Kita harus memilih solusi yang tepat. Solusi
+% lainnya merujuk pada sudut pelurus yang dibagi dua, yaitu $180^\circ -
+% w_a$.
+>$triplespread(x,x,a/(a+b)), $solve(%,x), sa2 &= rhs(%[1]); $sa2
+ %image% EMT Geometri Syhakreva-110.png
+% // latex: \left(2\,x+\frac{a}{b+a}\right)^2=2\,\left(2\,x^2+\frac{a^2}{\left(  b+a\right)^2}\right)+\frac{4\,a\,x^2}{b+a}
+ %image% EMT Geometri Syhakreva-111.png
+% // latex: \left[ x=\frac{-\sqrt{b}\,\sqrt{b+a}+b+a}{2\,b+2\,a} , x=\frac{  \sqrt{b}\,\sqrt{b+a}+b+a}{2\,b+2\,a} \right] 
+ %image% EMT Geometri Syhakreva-112.png
+% // latex: \frac{-\sqrt{b}\,\sqrt{b+a}+b+a}{2\,b+2\,a}
+% Mari kita periksa untuk segitiga siku-siku Mesir (*Egyptian
+% triangle*).
+>$sa2 with [a=3^2,b=4^2]
+ %image% EMT Geometri Syhakreva-113.png
+% // latex: \frac{1}{10}
+% Kita dapat mencetak sudut tersebut di Euler, setelah mengonversi nilai
+% *spread* ke dalam satuan radian.
+>wa2 := arcsin(sqrt(1/10)); degprint(wa2)
+18°26'5.82''
+% Titik P adalah perpotongan antara garis bagi sudut dengan sumbu-y.
+>P := [0,tan(wa2)*4]
+[0,  1.33333]
+>plotPoint(P,"P"); plotSegment(A,P):
+ %image% EMT Geometri Syhakreva-114.png
+% Mari kita periksa sudut-sudutnya dalam contoh spesifik kita ini.
+>computeAngle(C,A,P), computeAngle(P,A,B)
+0.321750554397
+0.321750554397
+% Sekarang kita hitung panjang garis bagi AP.
+% 
+% Kita menggunakan teorema sinus pada segitiga APC. Teorema ini
+% menyatakan bahwa
+% 
+% latex: \frac{BC}{\sin(w_a)} = \frac{AC}{\sin(w_b)} = \frac{AB}{\sin(w_c)}
+% %image% EMT Geometri Syhakreva-115.png
+% // latex: \frac{BC}{\sin(w_a)} = \frac{AC}{\sin(w_b)} = \frac{AB}{\sin(w_c)}
+% 
+% holds in any triangle. Square it, it translates into the so-called
+% "spread law"
+% 
+% latex: \frac{a}{s_a} = \frac{b}{s_b} = \frac{c}{s_b}
+% %image% EMT Geometri Syhakreva-116.png
+% // latex: \frac{a}{s_a} = \frac{b}{s_b} = \frac{c}{s_b}
+% 
+% where a,b,c denote qudrances.
+% 
+% Karena nilai *spread* dari sudut $CPA$ adalah $1 - sa_2$, dari
+% persamaan tersebut kita memperoleh hubungan $\text{bisa}/1 = b / (1 -
+% sa_2)$ dan dapat langsung menghitung nilai $\text{bisa}$ (*quadrance*
+% dari garis bagi sudut tersebut).
+>&factor(ratsimp(b/(1-sa2))); bisa &= %; $bisa
+ %image% EMT Geometri Syhakreva-117.png
+% // latex: \frac{2\,b\,\left(b+a\right)}{\sqrt{b}\,\sqrt{b+a}+b+a}
+% Mari kita periksa rumus tersebut menggunakan nilai-nilai pada segitiga
+% siku-siku Mesir kita.
+>sqrt(mxmeval("at(bisa,[a=3^2,b=4^2])")), distance(A,P)
+4.21637021356
+4.21637021356
+% Kita juga dapat menghitung titik P menggunakan rumus spread.
+>py&=factor(ratsimp(sa2*bisa)); $py
+ %image% EMT Geometri Syhakreva-118.png
+% // latex: -\frac{b\,\left(\sqrt{b}\,\sqrt{b+a}-b-a\right)}{\sqrt{b}\,\sqrt{b+  a}+b+a}
+% Nilainya sama persis dengan yang kita peroleh menggunakan rumus-rumus
+% trigonometri klasik.
+>sqrt(mxmeval("at(py,[a=3^2,b=4^2])"))
+1.33333333333
+% ** Sudut Tali Busur 
+%% Mari kita perhatikan situasi berikut ini.
+>setPlotRange(1.2); ...
+>color(1); plotCircle(circleWithCenter([0,0],1)); ...
+>A:=[cos(1),sin(1)]; B:=[cos(2),sin(2)]; C:=[cos(6),sin(6)]; ...
+>plotPoint(A,"A"); plotPoint(B,"B"); plotPoint(C,"C"); ...
+>color(3); plotSegment(A,B,"c"); plotSegment(A,C,"b"); plotSegment(C,B,"a"); ...
+>color(1); O:=[0,0];  plotPoint(O,"0"); ...
+>plotSegment(A,O); plotSegment(B,O); plotSegment(C,O,"r"); ...
+>insimg;
+ %image% EMT Geometri Syhakreva-119.png
+% Kita dapat menggunakan Maxima untuk menyelesaikan rumus aturan tiga
+% *spread* bagi sudut-sudut di titik pusat O terhadap r. Dengan
+% demikian, kita memperoleh rumus jari-jari kuadrat dari lingkaran luar
+% dalam bentuk *quadrance* dari sisi-sisinya.
+% 
+% Kali ini, Maxima menghasilkan beberapa akar kompleks, yang kita
+% abaikan.
+>&remvalue(a,b,c,r); // hapus nilai-nilai sebelumnya untuk perhitungan baru
+>rabc &= rhs(solve(triplespread(spread(b,r,r),spread(a,r,r),spread(c,r,r)),r)[4]); $rabc
+ %image% EMT Geometri Syhakreva-120.png
+% // latex: -\frac{a\,b\,c}{c^2-2\,b\,c+a\,\left(-2\,c-2\,b\right)+b^2+a^2}
+% Kita dapat menjadikannya sebuah fungsi di Euler.
+>function periradius(a,b,c) &= rabc;
+% Mari kita periksa hasilnya untuk titik-titik A, B, C kita.
+>a:=quadrance(B,C); b:=quadrance(A,C); c:=quadrance(A,B);
+% Jari-jarinya memang bernilai 1.
+>periradius(a,b,c)
+1
+% Faktanya adalah bahwa nilai spread dari sudut CBA hanya bergantung
+% pada b dan c. Inilah yang dikenal sebagai teorema sudut tali busur.
+>$spread(b,a,c)*rabc | ratsimp
+ %image% EMT Geometri Syhakreva-121.png
+% // latex: \frac{b}{4}
+% Faktanya, nilai spread tersebut adalah b/(4r), dan kita dapat melihat
+% bahwa sudut tali busur untuk tali busur b besarnya adalah setengah
+% dari sudut pusatnya.
+>$doublespread(b/(4*r))-spread(b,r,r) | ratsimp
+ %image% EMT Geometri Syhakreva-122.png
+% // latex: 0
+>
+% 
+% * Contoh 6: Jarak Minimal pada Bidang
+% 
+% ** Catatan pendahuluan
+% 
+% Fungsi yang memetakan setiap titik M pada bidang ke jarak AM antara
+% suatu titik tetap A dan titik M, memiliki garis-garis ketinggian yang
+% cukup sederhana: lingkaran-lingkaran yang berpusat di A.
+>&remvalue();
+>A=[-1,-1];
+>function d1(x,y):=sqrt((x-A[1])^2+(y-A[2])^2)
+>fcontour("d1",xmin=-2,xmax=0,ymin=-2,ymax=0,hue=1, ...
+>title="If you see ellipses, please set your window square"):
+ %image% EMT Geometri Syhakreva-123.png
+% dan grafiknya pun cukup sederhana: bagian atas dari sebuah kerucut:
+>plot3d("d1",xmin=-2,xmax=0,ymin=-2,ymax=0):
+ %image% EMT Geometri Syhakreva-124.png
+% Tentu saja nilai minimum 0 tercapai di titik A.
+% 
+% ** Dua Titik
+% 
+% Sekarang kita tinjau fungsi MA + MB, di mana A dan B adalah dua titik
+% (tetap). Merupakan sebuah "fakta yang sudah dikenal luas" bahwa
+% kurva-kurva ketinggiannya berupa elips, dengan titik-titik fokusnya
+% adalah A dan B; kecuali untuk nilai minimum AB yang bernilai konstan
+% di sepanjang ruas garis [AB]:
+>B=[1,-1];
+>function d2(x,y):=d1(x,y)+sqrt((x-B[1])^2+(y-B[2])^2)
+>fcontour("d2",xmin=-2,xmax=2,ymin=-3,ymax=1,hue=1):
+ %image% EMT Geometri Syhakreva-125.png
+% Grafik lebih menarik:
+>plot3d("d2",xmin=-2,xmax=2,ymin=-3,ymax=1):
+ %image% EMT Geometri Syhakreva-126.png
+% Pembatasannya pada garis (AB) justru lebih dikenal luas:
+>plot2d("abs(x+1)+abs(x-1)",xmin=-3,xmax=3):
+ %image% EMT Geometri Syhakreva-127.png
+% 
+% ** Tiga titik
+% 
+% Sekarang permasalahannya menjadi tidak sesederhana sebelumnya: Fakta
+% bahwa fungsi MA + MB + MC mencapai nilai minimumnya pada satu titik
+% tertentu di bidang memang sedikit kurang dikenal luas, dan cara
+% menentukannya pun tidak begitu sederhana:
+% 
+% 1. Jika salah satu sudut pada segitiga ABC besarnya lebih dari
+% $120^\circ$ (katakanlah di titik A), maka nilai minimumnya tercapai
+% tepat pada titik tersebut (dengan nilai minimum sebesar AB + AC).
+% 
+% Contoh:
+>C=[-4,1];
+>function d3(x,y):=d2(x,y)+sqrt((x-C[1])^2+(y-C[2])^2)
+>plot3d("d3",xmin=-5,xmax=3,ymin=-4,ymax=4);
+>insimg;
+ %image% EMT Geometri Syhakreva-128.png
+>fcontour("d3",xmin=-4,xmax=1,ymin=-2,ymax=2,hue=1,title="The minimum is on A");
+>P=(A_B_C_A)'; plot2d(P[1],P[2],add=1,color=12);
+>insimg;
+ %image% EMT Geometri Syhakreva-129.png
+% 2) Namun, jika semua sudut pada segitiga ABC besarnya kurang dari
+% $120^\circ$, nilai minimumnya berada di suatu titik F di bagian dalam
+% segitiga tersebut, yang merupakan satu-satunya titik yang memandang
+% sisi-sisi segitiga ABC dengan besar sudut yang sama (masing-masing
+% sebesar $120^\circ$):
+>C=[-0.5,1];
+>plot3d("d3",xmin=-2,xmax=2,ymin=-2,ymax=2):
+ %image% EMT Geometri Syhakreva-130.png
+>fcontour("d3",xmin=-2,xmax=2,ymin=-2,ymax=2,hue=1,title="The Fermat point");
+>P=(A_B_C_A)'; plot2d(P[1],P[2],add=1,color=12);
+>insimg;
+ %image% EMT Geometri Syhakreva-131.png
+% Ini merupakan kegiatan yang sangat menarik untuk memvisualisasikan
+% gambar di atas menggunakan perangkat lunak geometri; sebagai contoh,
+% saya mengenal sebuah perangkat lunak yang ditulis dalam bahasa Java
+% yang memiliki instruksi "garis kontur"...
+% 
+% Semua hal di atas ditemukan oleh seorang hakim berkebangsaan Prancis
+% bernama Pierre de Fermat; ia bertukar surat dengan para penggemar
+% matematika (*dilettants*) lainnya seperti pastor Marin Mersenne dan
+% Blaise Pascal yang bekerja di kantor pajak penghasilan. Oleh karena
+% itu, titik unik $F$ sedemikian sehingga FA + FB + FC bernilai minimal
+% disebut sebagai titik Fermat dari suatu segitiga. Namun tampaknya
+% beberapa tahun sebelumnya, seorang ilmuwan Italia bernama Torricelli
+% telah menemukan titik ini lebih dulu sebelum Fermat! Bagaimanapun
+% juga, tradisinya adalah menamai titik ini dengan huruf F...
+% 
+% ** Empat titik
+% 
+% Langkah selanjutnya adalah menambahkan titik ke-4, yaitu D, dan
+% mencoba meminimalkan MA + MB + MC + MD; katakanlah Anda adalah seorang
+% operator TV kabel dan ingin mencari di lahan mana Anda harus memasang
+% antena agar dapat menjangkau empat desa dengan menggunakan panjang
+% kabel sesedikit mungkin!
+>D=[1,1];
+>function d4(x,y):=d3(x,y)+sqrt((x-D[1])^2+(y-D[2])^2)
+>plot3d("d4",xmin=-1.5,xmax=1.5,ymin=-1.5,ymax=1.5):
+ %image% EMT Geometri Syhakreva-132.png
+>fcontour("d4",xmin=-1.5,xmax=1.5,ymin=-1.5,ymax=1.5,hue=1);
+>P=(A_B_C_D)'; plot2d(P[1],P[2],points=1,add=1,color=12);
+>insimg;
+ %image% EMT Geometri Syhakreva-133.png
+% Masih terdapat sebuah nilai minimum, dan nilai tersebut tidak tercapai
+% di salah satu pun dari titik-titik sudut A, B, C, maupun D:
+>function f(x):=d4(x[1],x[2])
+>neldermin("f",[0.2,0.2])
+[0.142858,  0.142857]
+% Tampaknya dalam kasus ini, koordinat titik optimalnya berupa bilangan
+% rasional atau mendekati rasional...
+% 
+% Sekarang jika ABCD adalah sebuah persegi, kita tentu menduga bahwa
+% titik optimalnya adalah titik pusat dari persegi ABCD tersebut:
+>C=[-1,1];
+>plot3d("d4",xmin=-1,xmax=1,ymin=-1,ymax=1):
+ %image% EMT Geometri Syhakreva-134.png
+>fcontour("d4",xmin=-1.5,xmax=1.5,ymin=-1.5,ymax=1.5,hue=1);
+>P=(A_B_C_D)'; plot2d(P[1],P[2],add=1,color=12,points=1);
+>insimg;
+ %image% EMT Geometri Syhakreva-135.png
+>
+% * Contoh 7: Bola Dandelin dengan Povray
+% 
+% Anda dapat menjalankan demonstrasi ini jika Anda sudah memasang
+% Povray, dan berkas `pvengine.exe` berada di dalam *path* program Anda.
+% 
+% Pertama-tama, kita hitung jari-jari bola-bolanya.
+% 
+% Jika Anda memperhatikan gambar di bawah ini, Anda akan melihat bahwa
+% kita membutuhkan dua buah lingkaran yang menyinggung kedua garis
+% pembentuk kerucut, serta satu garis yang membentuk bidang pemotong
+% kerucut tersebut.
+% 
+% Kita menggunakan berkas `geometry.e` dari Euler untuk melakukan hal
+% ini.
+>load geometry;
+% Pertama-tama, dua garis yang membentuk kerucut tersebut.
+>g1 &= lineThrough([0,0],[1,a])
+
+                             [- a, 1, 0]
+
+>g2 &= lineThrough([0,0],[-1,a])
+
+                            [- a, - 1, 0]
+
+% Kemudian garis yang ketiga.
+>g &= lineThrough([-1,0],[1,1])
+
+                             [- 1, 2, 1]
+
+% Kita memplot semuanya sejauh ini.
+>setPlotRange(-1,1,0,2);
+>color(black); plotLine(g(),"")
+>a:=2; color(blue); plotLine(g1(),""), plotLine(g2(),""):
+ %image% EMT Geometri Syhakreva-136.png
+% Sekarang kita ambil sebuah titik sembarang pada sumbu-y.
+>P &= [0,u]
+
+                                [0, u]
+
+% Hitung jaraknya ke garis g1.
+>d1 &= distance(P,projectToLine(P,g1)); $d1
+ %image% EMT Geometri Syhakreva-137.png
+% // latex: \sqrt{\left(\frac{a^2\,u}{a^2+1}-u\right)^2+\frac{a^2\,u^2}{\left(a  ^2+1\right)^2}}
+% Hitung jaraknya ke garis g.
+>d &= distance(P,projectToLine(P,g)); $d
+ %image% EMT Geometri Syhakreva-138.png
+% // latex: \sqrt{\left(\frac{u+2}{5}-u\right)^2+\frac{\left(2\,u-1\right)^2}{  25}}
+% Dan tentukan titik pusat kedua lingkaran tersebut, di mana
+% jarak-jaraknya sama.
+>sol &= solve(d1^2=d^2,u); $sol
+ %image% EMT Geometri Syhakreva-139.png
+% // latex: \left[ u=\frac{-\sqrt{5}\,\sqrt{a^2+1}+2\,a^2+2}{4\,a^2-1} , u=  \frac{\sqrt{5}\,\sqrt{a^2+1}+2\,a^2+2}{4\,a^2-1} \right] 
+% Terdapat dua solusi.
+% 
+% Kita mengevaluasi solusi simbolik tersebut, dan menemukan kedua titik
+% pusat serta kedua jaraknya.
+>u := sol()
+[0.333333,  1]
+>dd := d()
+[0.149071,  0.447214]
+% Plot lingkaran-lingkaran tersebut ke dalam gambar.
+>color(red);
+>plotCircle(circleWithCenter([0,u[1]],dd[1]),"");
+>plotCircle(circleWithCenter([0,u[2]],dd[2]),"");
+>insimg;
+ %image% EMT Geometri Syhakreva-140.png
+% ** Memplot dengan Povray
+% 
+% Selanjutnya kita memplot semuanya menggunakan Povray. Perhatikan bahwa
+% Anda dapat mengubah perintah apa pun dalam rangkaian perintah Povray
+% berikut ini, lalu menjalankan ulang semua perintah tersebut dengan
+% menekan tombol Shift-Return.
+% 
+% Pertama-tama, kita muat fungsi-fungsi Povray terlebih dahulu.
+>load povray;
+>defaultpovray="C:\Program Files\POV-Ray\v3.7\bin\pvengine.exe"
+C:\Program Files\POV-Ray\v3.7\bin\pvengine.exe
+% Kita mengatur adegan (scene) tersebut dengan tepat.
+>povstart(zoom=11,center=[0,0,0.5],height=10°,angle=140°);
+% Selanjutnya kita menuliskan kedua bola tersebut ke dalam berkas
+% Povray.
+>writeln(povsphere([0,0,u[1]],dd[1],povlook(red)));
+>writeln(povsphere([0,0,u[2]],dd[2],povlook(red)));
+% Dan kerucutnya, dibuat transparan.
+>writeln(povcone([0,0,0],0,[0,0,a],1,povlook(lightgray,1)));
+% Kita membuat sebuah bidang yang dibatasi pada kerucut tersebut.
+>gp=g();
+>pc=povcone([0,0,0],0,[0,0,a],1,"");
+>vp=[gp[1],0,gp[2]]; dp=gp[3];
+>writeln(povplane(vp,dp,povlook(blue,0.5),pc));
+% Sekarang kita membuat dua titik pada lingkaran-lingkaran tersebut,
+% tempat bola-bola itu menyinggung kerucut.
+>function turnz(v) := return [-v[2],v[1],v[3]]
+>P1=projectToLine([0,u[1]],g1()); P1=turnz([P1[1],0,P1[2]]);
+>writeln(povpoint(P1,povlook(yellow)));
+>P2=projectToLine([0,u[2]],g1()); P2=turnz([P2[1],0,P2[2]]);
+>writeln(povpoint(P2,povlook(yellow)));
+% Kemudian kita membuat dua titik tempat bola-bola tersebut menyinggung
+% bidang. Titik-titik ini adalah titik fokus dari elips tersebut.
+>P3=projectToLine([0,u[1]],g()); P3=[P3[1],0,P3[2]];
+>writeln(povpoint(P3,povlook(yellow)));
+>P4=projectToLine([0,u[2]],g()); P4=[P4[1],0,P4[2]];
+>writeln(povpoint(P4,povlook(yellow)));
+% Selanjutnya kita menghitung perpotongan garis P1P2 dengan bidang
+% tersebut.
+>t1=scalp(vp,P1)-dp; t2=scalp(vp,P2)-dp; P5=P1+t1/(t1-t2)*(P2-P1);
+>writeln(povpoint(P5,povlook(yellow)));
+% We connect the points with line segments.
+>writeln(povsegment(P1,P2,povlook(yellow)));
+>writeln(povsegment(P5,P3,povlook(yellow)));
+>writeln(povsegment(P5,P4,povlook(yellow)));
+% Sekarang kita membuat sebuah pita berwarna abu-abu, tempat bola-bola
+% tersebut menyinggung kerucut.
+>pcw=povcone([0,0,0],0,[0,0,a],1.01);
+>pc1=povcylinder([0,0,P1[3]-defaultpointsize/2],[0,0,P1[3]+defaultpointsize/2],1);
+>writeln(povintersection([pcw,pc1],povlook(gray)));
+>pc2=povcylinder([0,0,P2[3]-defaultpointsize/2],[0,0,P2[3]+defaultpointsize/2],1);
+>writeln(povintersection([pcw,pc2],povlook(gray)));
+% Jalankan program Povray.
+>povend();
+exec:
+    return _exec(program,param,dir,print,hidden,wait);
+povray:
+    exec(program,params,defaulthome);
+Try "trace errors" to inspect local variables after errors.
+povend:
+    povray(file,w,h,aspect,exit); 
+% Untuk mendapatkan gambar Anaglyph dari model ini, kita perlu
+% memasukkan semuanya ke dalam sebuah fungsi adegan. Fungsi ini nantinya
+% akan digunakan dua kali.
+>function scene () ...
+$global a,u,dd,g,g1,defaultpointsize;
+$writeln(povsphere([0,0,u[1]],dd[1],povlook(red)));
+$writeln(povsphere([0,0,u[2]],dd[2],povlook(red)));
+$writeln(povcone([0,0,0],0,[0,0,a],1,povlook(lightgray,1)));
+$gp=g();
+$pc=povcone([0,0,0],0,[0,0,a],1,"");
+$vp=[gp[1],0,gp[2]]; dp=gp[3];
+$writeln(povplane(vp,dp,povlook(blue,0.5),pc));
+$P1=projectToLine([0,u[1]],g1()); P1=turnz([P1[1],0,P1[2]]);
+$writeln(povpoint(P1,povlook(yellow)));
+$P2=projectToLine([0,u[2]],g1()); P2=turnz([P2[1],0,P2[2]]);
+$writeln(povpoint(P2,povlook(yellow)));
+$P3=projectToLine([0,u[1]],g()); P3=[P3[1],0,P3[2]];
+$writeln(povpoint(P3,povlook(yellow)));
+$P4=projectToLine([0,u[2]],g()); P4=[P4[1],0,P4[2]];
+$writeln(povpoint(P4,povlook(yellow)));
+$t1=scalp(vp,P1)-dp; t2=scalp(vp,P2)-dp; P5=P1+t1/(t1-t2)*(P2-P1);
+$writeln(povpoint(P5,povlook(yellow)));
+$writeln(povsegment(P1,P2,povlook(yellow)));
+$writeln(povsegment(P5,P3,povlook(yellow)));
+$writeln(povsegment(P5,P4,povlook(yellow)));
+$pcw=povcone([0,0,0],0,[0,0,a],1.01);
+$pc1=povcylinder([0,0,P1[3]-defaultpointsize/2],[0,0,P1[3]+defaultpointsize/2],1);
+$writeln(povintersection([pcw,pc1],povlook(gray)));
+$pc2=povcylinder([0,0,P2[3]-defaultpointsize/2],[0,0,P2[3]+defaultpointsize/2],1);
+$writeln(povintersection([pcw,pc2],povlook(gray)));
+$endfunction
+% Anda memerlukan kacamata merah/sian untuk menikmati efek berikut ini.
+>povanaglyph("scene",zoom=11,center=[0,0,0.5],height=10°,angle=140°);
+Command was not allowed!
+exec:
+    return _exec(program,param,dir,print,hidden,wait);
+povray:
+    exec(program,params,defaulthome);
+Try "trace errors" to inspect local variables after errors.
+povanaglyph:
+    povray(currentfile,w,h,aspect,exit); 
+>
+% * Contoh 8: Geometri Bumi
+% 
+% Dalam buku catatan ini, kita akan melakukan beberapa komputasi bola.
+% Fungsi-fungsi yang diperlukan terdapat di dalam berkas "spherical.e"
+% pada folder *examples*. Kita perlu memuat berkas tersebut terlebih
+% dahulu.
+>load "spherical.e";
+% Untuk memasukkan posisi geografis, kita menggunakan vektor dengan dua
+% koordinat dalam radian (utara dan timur, nilai negatif untuk selatan
+% dan barat). Berikut adalah koordinat untuk Kampus FMIPA UNY.
+>FMIPA=[rad(-7,-46.467),rad(110,23.05)]
+[-0.13569,  1.92657]
+% Anda dapat mencetak posisi ini menggunakan `sposprint` (spherical
+% position print).
+>sposprint(FMIPA) // posisi garis lintang dan garis bujur FMIPA UNY
+S 7°46.467' E 110°23.050'
+% Tambahkan beberapa kota, Solo dan Semarang.
+>Solo=[rad(-7,-34.333),rad(110,49.683)]; Semarang=[rad(-6,-59.05),rad(110,24.533)];
+>sposprint(Solo), sposprint(Semarang),
+S 7°34.333' E 110°49.683'
+S 6°59.050' E 110°24.533'
+% Pertama-tama kita menghitung vektor dari satu titik ke titik lainnya
+% pada sebuah bola ideal. Vektor ini berbentuk `[arah, jarak]`
+% ([heading, distance]) dalam radian. Untuk menghitung jarak di
+% permukaan Bumi, kita mengalikannya dengan jari-jari Bumi pada lintang
+% 7°.
+>br=svector(FMIPA,Solo); degprint(br[1]), br[2]*rearth(7°)->km // perkiraan jarak FMIPA-Solo
+65°20'26.60''
+53.8945384608
+% Ini merupakan aproksimasi yang baik. Rutin-rutin berikut menggunakan
+% aproksimasi yang jauh lebih baik lagi. Pada jarak yang sependek ini,
+% hasilnya hampir sama.
+>esdist(FMIPA,Semarang)->" km" // perkiraan jarak FMIPA-Semarang
+Commands must be separated by semicolon or comma!
+Found:  // perkiraan jarak FMIPA-Semarang (character 32)
+You can disable this in the Options menu.
+Error in:
+esdist(FMIPA,Semarang)->" km" // perkiraan jarak FMIPA-Semaran ...
+                             ^
+% Terdapat fungsi untuk menghitung arah (heading) dengan memperhitungkan
+% bentuk elips Bumi. Sekali lagi, kita mencetaknya dengan cara yang
+% lebih canggih.
+>sdegprint(esdir(FMIPA,Solo))
+     65.34°
+% Jumlah sudut suatu segitiga melebihi 180° pada permukaan bola.
+>asum=sangle(Solo,FMIPA,Semarang)+sangle(FMIPA,Solo,Semarang)+sangle(FMIPA,Semarang,Solo); degprint(asum)
+180°0'10.77''
+% Hal ini dapat digunakan untuk menghitung luas segitiga tersebut.
+% Catatan: Untuk segitiga yang kecil, cara ini tidak akurat karena
+% adanya galat pengurangan (subtraction error) pada `asum-pi`.
+>(asum-pi)*rearth(48°)^2->" km^2" // perkiraan luas segitiga FMIPA-Solo-Semarang
+Commands must be separated by semicolon or comma!
+Found:  // perkiraan luas segitiga FMIPA-Solo-Semarang (character 32)
+You can disable this in the Options menu.
+Error in:
+(asum-pi)*rearth(48°)^2->" km^2" // perkiraan luas segitiga FM ...
+                                ^
+% Terdapat fungsi khusus untuk hal ini, yang menggunakan lintang
+% rata-rata segitiga tersebut untuk menghitung jari-jari Bumi, serta
+% menangani galat pembulatan (rounding errors) untuk segitiga yang
+% sangat kecil.
+>esarea(Solo,FMIPA,Semarang)->" km^2", //perkiraan yang sama dengan fungsi esarea()
+2123.64310526 km^2
+% Kita juga dapat menambahkan vektor ke suatu posisi. Sebuah vektor
+% berisi arah dan jarak, keduanya dalam radian. Untuk membuat vektor,
+% kita menggunakan `svector`. Untuk menambahkan vektor ke suatu posisi,
+% kita menggunakan `saddvector`.
+>v=svector(FMIPA,Solo); sposprint(saddvector(FMIPA,v)), sposprint(Solo),
+S 7°34.333' E 110°49.683'
+S 7°34.333' E 110°49.683'
+% Fungsi-fungsi ini mengasumsikan sebuah bola ideal. Hal yang sama juga
+% berlaku untuk Bumi.
+>sposprint(esadd(FMIPA,esdir(FMIPA,Solo),esdist(FMIPA,Solo))), sposprint(Solo),
+S 7°34.333' E 110°49.683'
+S 7°34.333' E 110°49.683'
+% Mari kita beralih ke contoh yang lebih besar, yaitu Tugu Jogja dan
+% Monas Jakarta (menggunakan Google Earth untuk mencari koordinatnya).
+>Tugu=[-7.7833°,110.3661°]; Monas=[-6.175°,106.811944°];
+>sposprint(Tugu), sposprint(Monas)
+S 7°46.998' E 110°21.966'
+S 6°10.500' E 106°48.717'
+% Menurut Google Earth, jaraknya adalah 429,66 km. Kita mendapatkan
+% aproksimasi yang baik.
+>esdist(Tugu,Monas)->" km" // perkiraan jarak Tugu Jogja - Monas Jakarta
+Commands must be separated by semicolon or comma!
+Found:  // perkiraan jarak Tugu Jogja - Monas Jakarta (character 32)
+You can disable this in the Options menu.
+Error in:
+esdist(Tugu,Monas)->" km" // perkiraan jarak Tugu Jogja - Mona ...
+                         ^
+% Arah (heading) tersebut sama dengan hasil yang dihitung di Google
+% Earth.
+>degprint(esdir(Tugu,Monas))
+294°17'2.85''
+% Namun, kita tidak lagi mendapatkan posisi target yang persis sama jika
+% kita menambahkan arah (heading) dan jarak tersebut ke posisi awal. Hal
+% ini terjadi karena kita tidak menghitung fungsi inversnya secara
+% eksak, melainkan menggunakan aproksimasi jari-jari Bumi di sepanjang
+% lintasan tersebut.
+>sposprint(esadd(Tugu,esdir(Tugu,Monas),esdist(Tugu,Monas)))
+S 6°10.500' E 106°48.717'
+% Namun, galat (error) tersebut tidaklah besar.
+>sposprint(Monas),
+S 6°10.500' E 106°48.717'
+% Tentu saja, kita tidak dapat berlayar dengan arah (heading) yang tetap
+% dari satu tujuan ke tujuan lainnya jika ingin menempuh lintasan
+% terpendek. Bayangkan Anda terbang ke arah timur laut (NE) dari titik
+% mana pun di Bumi; Anda akan bergerak spiral menuju Kutub Utara.
+% Lingkaran besar (great circle) tidak mengikuti arah kompas yang
+% konstan!
+% 
+% Perhitungan berikut menunjukkan bahwa kita akan melenceng jauh dari
+% tujuan yang seharusnya jika mempertahankan arah yang sama selama
+% perjalanan.
+>dist=esdist(Tugu,Monas); hd=esdir(Tugu,Monas);
+% Sekarang kita menambahkan sepersepuluh bagian dari jarak tersebut
+% sebanyak 10 kali, dengan menggunakan arah (heading) menuju Monas yang
+% kita peroleh saat berada di Tugu.
+>p=Tugu; loop 1 to 10; p=esadd(p,hd,dist/10); end;
+% Hasilnya melenceng jauh.
+>sposprint(p), skmprint(esdist(p,Monas))
+S 6°11.250' E 106°48.372'
+     1.529km
+% Sebagai contoh lainnya, mari kita ambil dua titik di permukaan Bumi
+% yang berada pada garis lintang (latitude) yang sama.
+>P1=[30°,10°]; P2=[30°,50°];
+% Lintasan terpendek dari P1 ke P2 bukanlah lingkaran garis lintang
+% (latitude) 30°, melainkan lintasan yang lebih pendek yang dimulai 10°
+% lebih jauh ke arah utara di P1.
+>sdegprint(esdir(P1,P2))
+     79.69°
+% Namun, jika kita terus mengikuti pembacaan kompas ini, kita akan
+% bergerak spiral menuju Kutub Utara! Jadi, kita harus menyesuaikan arah
+% (heading) kita di sepanjang perjalanan. Untuk keperluan aproksimasi
+% kasar, kita menyesuaikannya setiap 1/10 dari total jarak.
+>p=P1;  dist=esdist(P1,P2); ...
+>  loop 1 to 10; dir=esdir(p,P2); sdegprint(dir), p=esadd(p,dir,dist/10); end;
+     79.69°
+     81.67°
+     83.71°
+     85.78°
+     87.89°
+     90.00°
+     92.12°
+     94.22°
+     96.29°
+     98.33°
+% Jarak tersebut tidak akurat, karena kita akan mengakumulasi sedikit
+% galat (error) jika mengikuti arah (heading) yang sama terlalu lama.
+>skmprint(esdist(p,P2))
+     0.203km
+% Kita mendapatkan aproksimasi yang baik jika kita menyesuaikan arah
+% (heading) kita setiap 1/100 dari total jarak dari Tugu menuju Monas.
+>p=Tugu; dist=esdist(Tugu,Monas); ...
+>  loop 1 to 100; p=esadd(p,esdir(p,Monas),dist/100); end;
+>skmprint(esdist(p,Monas))
+     0.000km
+% Untuk keperluan navigasi, kita dapat memperoleh urutan posisi GPS di
+% sepanjang lingkaran besar (great circle) menuju Monas dengan
+% menggunakan fungsi `navigate`.
+>load spherical; v=navigate(Tugu,Monas,10); ...
+>  loop 1 to rows(v); sposprint(v[#]), end;
+S 7°46.998' E 110°21.966'
+S 7°37.422' E 110°0.573'
+S 7°27.829' E 109°39.196'
+S 7°18.219' E 109°17.834'
+S 7°8.592' E 108°56.488'
+S 6°58.948' E 108°35.157'
+S 6°49.289' E 108°13.841'
+S 6°39.614' E 107°52.539'
+S 6°29.924' E 107°31.251'
+S 6°20.219' E 107°9.977'
+S 6°10.500' E 106°48.717'
+% Kita menulis sebuah fungsi yang memplot Bumi, kedua posisi tersebut,
+% beserta posisi-posisi di antaranya.
+>function testplot ...
+$useglobal;
+$plotearth;
+$plotpos(Tugu,"Tugu Jogja"); plotpos(Monas,"Tugu Monas");
+$plotposline(v);
+$endfunction
+% Sekarang plot semuanya.
+>plot3d("testplot",angle=25, height=6,>own,>user,zoom=4):
+ %image% EMT Geometri Syhakreva-141.png
+% Atau gunakan `plot3d` untuk mendapatkan tampilan anaglifnya. Tampilan
+% ini terlihat sangat bagus jika dilihat menggunakan kacamata
+% merah/sian.
+>plot3d("testplot",angle=25,height=6,distance=5,own=1,anaglyph=1,zoom=4):
+ %image% EMT Geometri Syhakreva-142.png
+>
+% * Latihan
+% 
+% 1. Gambarlah segi-n beraturan jika diketahui titik pusat O, n, dan
+% jarak titik pusat ke titik-titik sudut segi-n tersebut (jari-jari
+% lingkaran luar segi-n), r.
+% 
+% Petunjuk:
+% 
+% - Besar sudut pusat yang menghadap masing-masing sisi segi-n adalah
+% (360/n).
+%% - Titik-titik sudut segi-n merupakan perpotongan lingkaran luar segi-n
+% dan garis-garis yang melalui pusat dan saling membentuk sudut sebesar
+% kelipatan (360/n).
+%% - Untuk n ganjil, pilih salah satu titik sudut adalah di atas.
+%% - Untuk n genap, pilih 2 titik di kanan dan kiri lurus dengan titik
+% pusat.
+%% - Anda dapat menggambar segi-3, 4, 5, 6, 7, dst beraturan.
+% 
+% 2. Gambarlah suatu parabola yang melalui 3 titik yang diketahui.
+% 
+% Petunjuk:
+%% - Misalkan persamaan parabolanya y= ax^2+bx+c.
+%% - Substitusikan koordinat titik-titik yang diketahui ke persamaan
+% tersebut.
+%% - Selesaikan SPL yang terbentuk untuk mendapatkan nilai-nilai a, b, c.
+% 
+% 3. Gambarlah suatu segi-4 yang diketahui keempat titik sudutnya,
+% misalnya A, B, C, D.
+%%    - Tentukan apakah segi-4 tersebut merupakan segi-4 garis singgung
+% (sisinya-sisintya merupakan garis singgung lingkaran yang sama yakni
+% lingkaran dalam segi-4 tersebut).
+%%    - Suatu segi-4 merupakan segi-4 garis singgung apabila keempat
+% garis bagi sudutnya bertemu di satu titik.
+%%    - Jika segi-4 tersebut merupakan segi-4 garis singgung, gambar
+% lingkaran dalamnya.
+%%    - Tunjukkan bahwa syarat suatu segi-4 merupakan segi-4 garis
+% singgung apabila hasil kali panjang sisi-sisi yang berhadapan sama.
+% 
+% 4. Gambarlah suatu ellips jika diketahui kedua titik fokusnya,
+% misalnya P dan Q. Ingat ellips dengan fokus P dan Q adalah tempat
+% kedudukan titik-titik yang jumlah jarak ke P dan ke Q selalu sama
+% (konstan).
+% 
+% 5. Gambarlah suatu hiperbola jika diketahui kedua titik fokusnya,
+% misalnya P dan Q. Ingat ellips dengan fokus P dan Q adalah tempat
+% kedudukan titik-titik yang selisih jarak ke P dan ke Q selalu sama
+% (konstan).
+>
+% Penyelesaian soal no 1
+>function gambarSegin(O, n, r)
+>
+>function gambarSegin(O, n, r)
+>
+>
+>
+>
+>
+>
+>
+$if mod(n,2)==1 then theta0 = pi/2;
+$else theta0 = 0;
+$endif;
+$k = 0:n;
+$theta = theta0 + k*(2*pi/n);
+$x = O[1] + r*cos(theta);
+$y = O[2] + r*sin(theta);
+$t = linspace(0, 2*pi, 200);
+$plot2d(O[1]+r*cos(t), O[2]+r*sin(t), style="--", color=gray, ...
+$r=r*1.2, cx=O[1], cy=O[2], title="1. Segi-n Beraturan");
+$plot2d(x, y, color=blue, thickness=2, add=true);
+$for i=1 to n
+$plot2d([O[1], x[i]], [O[2], y[i]], style=":", color=red, add=true);
+$end;
+$plot2d(O[1], O[2], points=true, style="o", color=black, add=true); insimg;
+$endfunction
+>gambarSegin([0,0], 5, 5);
+>function gambarParabola(P1, P2, P3)
+>
+>
+$M = [P1[1]^2, P1[1], 1; P2[1]^2, P2[1], 1; P3[1]^2, P3[1], 1];
+$Y = [P1[2]; P2[2]; P3[2]];
+$if abs(det(M)) < 1e-10 then
+$error("Titik-titik segaris atau absisnya sama!");
+$endif;
+$koef = M \ Y;
+$a = koef[1];
+$b = koef[2];
+$c = koef[3];
+$xmin = min([P1[1], P2[1], P3[1]]) - 2;
+$xmax = max([P1[1], P2[1], P3[1]]) + 2;
+$x = linspace(xmin, xmax, 200);
+$y = a*x^2 + b*x + c;
+$plot2d(x, y, color=blue, thickness=2, title="2. Parabola Melalui 3 Titik");
+$plot2d([P1[1], P2[1], P3[1]], [P1[2], P2[2], P3[2]], points=true, style="o#", color=red, add=true);
+$return koef';
+$endfunction
+>gambarParabola([-1,4], [1,0], [3,8]); insimg;
+ %image% EMT Geometri Syhakreva-143.png
+>function cekSegi4(A, B, C, D)
+$AB = sqrt((B[1]-A[1])^2 + (B[2]-A[2])^2);
+$BC = sqrt((C[1]-B[1])^2 + (C[2]-B[2])^2);
+$CD = sqrt((D[1]-C[1])^2 + (D[2]-C[2])^2);
+$AD = sqrt((A[1]-D[1])^2 + (A[2]-D[2])^2);
+$X = [A[1], B[1], C[1], D[1], A[1]];
+$Y = [A[2], B[2], C[2], D[2], A[2]];
+$cx = (A[1]+B[1]+C[1]+D[1])/4;
+$cy = (A[2]+B[2]+C[2]+D[2])/4;
+$rad = max([AB, BC, CD, AD])*1.1;
+$plot2d(X, Y, color=blue, thickness=2, r=rad, cx=cx, cy=cy, title="3. Uji Segi-4 Garis Singgung");
+$if abs((AB + CD) - (BC + AD)) < 1e-5 then
+$dirA = (B - A)/AB + (D - A)/AD;
+$dirB = (A - B)/AB + (C - B)/BC;
+$M = [dirA[1], -dirB[1]; dirA[2], -dirB[2]];
+$rhs = [B[1]-A[1]; B[2]-A[2]];
+$t = M \ rhs;
+$I = [A[1] + t[1]*dirA[1], A[2] + t[1]*dirA[2]];
+$r = abs((B[1]-A[1])*(A[2]-I[2]) - (A[1]-I[1])*(B[2]-A[2])) / AB;
+$ang = linspace(0, 2*pi, 200);
+$plot2d(I[1]+r*cos(ang), I[2]+r*sin(ang), color=red, thickness=2, add=true);
+$plot2d(I[1], I[2], points=true, style="o", color=red, add=true);
+$V = [A; B; C; D];
+$for i=1 to 4
+$plot2d([V[i,1], I[1]], [V[i,2], I[2]], style="--", color=green, add=true);
+$end;
+$return "YA: Segi-4 garis singgung (AB + CD = BC + AD)";
+$else
+$return "BUKAN: AB + CD != BC + AD";
+$endif;
+$endfunction
+>cekSegi4([0,0], [3,2], [0,6], [-3,2]); insimg;
+ %image% EMT Geometri Syhakreva-144.png
+>function gambarEllips(P, Q, jumlahJarak)
+$dx = Q[1] - P[1];
+$dy = Q[2] - P[2];
+$c = sqrt(dx^2 + dy^2)/2;
+$a = jumlahJarak/2;
+$if a <= c then
+$error("Jumlah jarak harus lebih besar dari jarak P ke Q!");
+$endif;
+$b = sqrt(a^2 - c^2);
+$pusat = [(P[1]+Q[1])/2, (P[2]+Q[2])/2];
+$if abs(dx) < 1e-12 then
+$if dy > 0 then
+$alpha = pi/2;
+$else
+$alpha = -pi/2;
+$endif;
+$else
+$alpha = atan(dy/dx);
+$if dx < 0 then
+$alpha = alpha + pi;
+$endif;
+$endif;
+$t = linspace(0, 2*pi, 200);
+$x0 = a*cos(t);
+$y0 = b*sin(t);
+$x = pusat[1] + x0*cos(alpha) - y0*sin(alpha);
+$y = pusat[2] + x0*sin(alpha) + y0*cos(alpha);
+$plot2d(x, y, color=blue, thickness=2, r=a*1.3, cx=pusat[1], cy=pusat[2], title="4. Ellips dengan Fokus P dan Q");
+$plot2d([P[1], Q[1]], [P[2], Q[2]], points=true, style="o#", color=red, add=true);
+$endfunction
+>gambarEllips([-3,0], [3,0], 10); insimg;
+ %image% EMT Geometri Syhakreva-145.png
+>function gambarHiperbola(P, Q, selisihJarak)
+>
+>
+>
+$dx = Q[1] - P[1];
+$dy = Q[2] - P[2];
+$c = sqrt(dx^2 + dy^2)/2;
+$a = selisihJarak/2;
+$if a >= c || a <= 0 then
+$error("Selisih jarak harus di antara 0 dan jarak P ke Q!");
+$endif;
+$b = sqrt(c^2 - a^2);
+$pusat = [(P[1]+Q[1])/2, (P[2]+Q[2])/2];
+$if abs(dx) < 1e-12 then
+$if dy > 0 then
+$alpha = pi/2;
+$else
+$alpha = -pi/2;
+$endif;
+$else
+$alpha = atan(dy/dx);
+$if dx < 0 then
+$alpha = alpha + pi;
+$endif;
+$endif;
+$t = linspace(-1.6, 1.6, 200);
+$x10 = a*cosh(t);
+$y10 = b*sinh(t);
+$x20 = -a*cosh(t);
+$y20 = b*sinh(t);
+$x1 = pusat[1] + x10*cos(alpha) - y10*sin(alpha);
+$y1 = pusat[2] + x10*sin(alpha) + y10*cos(alpha);
+$x2 = pusat[1] + x20*cos(alpha) - y20*sin(alpha);
+$y2 = pusat[2] + x20*sin(alpha) + y20*cos(alpha);
+$plot2d(x1, y1, color=blue, thickness=2, r=c*2, cx=pusat[1], cy=pusat[2], title="5. Hiperbola dengan Fokus P dan Q");
+$plot2d(x2, y2, color=blue, thickness=2, add=true);
+$plot2d([P[1], Q[1]], [P[2], Q[2]], points=true, style="o#", color=red, add=true);
+$endfunction
+>gambarHiperbola([-5,0], [5,0], 6); insimg;
+ %image% EMT Geometri Syhakreva-146.png
+>
+% Penjelasan Output : 
+%% 1. Pada pemanggilan gambarSegin([0,0], 5, 5);, muncul bangun segi-5
+% beraturan (pentagon) berwarna biru dengan satu titik sudut tepat di
+% bagian atas, dikelilingi lingkaran luar abu-abu berjari-jari 5 yang
+% berpusat di titik hitam O(0,0), serta 5 garis jari-jari merah yang
+% membagi sudut pusat sama besar ($72^\circ$).
+%% 2. Pada pemanggilan gambar Parabola([-1,4], [1,0], [3,8]);, EMT
+% menghasilkan output matriks koefisien [1, -2, 1], yang menunjukkan
+% persamaan parabola tersebut adalah y = x^2 - 2x + 1.
+%% Grafik menampilkan kurva parabola biru yang terbuka ke atas dengan
+% titik puncak di (1,0) dan melewati titik (-1,4) serta (3,8) yang
+% ditandai lingkaran merah.
+%% 3. Pada pemanggilan cekSegi4([0,0], [3,2], [0,6], [-3,2]); (bangun
+% layang-layang), EMT mencetak pesan YA: Segi-4 garis singgung (AB + CD
+% = BC + AD).
+%% Grafik menampilkan segi-4 biru dengan empat garis bagi sudut (garis
+% hijau putus-putus) yang berpotongan tepat di satu titik pusat I (titik
+% merah), serta lingkaran dalam berwarna merah yang menyinggung keempat
+% sisi segi-4 secara presisi.
+%% 4. Pada pemanggilan gambar Ellips([-3,0], [3,0], 10);, muncul kurva
+% tertutup ellips berwarna biru yang simetris mengelilingi dua titik
+% fokus merah P(-3,0) dan Q(3,0), dengan sumbu mayor mendatar sepanjang
+% 10 satuan (a = 5) dan sumbu minor tegak sepanjang 8 satuan (b = 4).
+%% 5. Pada pemanggilan gambar Hiperbola([-5,0], [5,0], 6);, muncul dua
+% cabang kurva hiperbola berwarna biru yang saling membelakangi dan
+% terbuka ke arah fokus masing-masing, dengan titik puncak di (-3,0) dan
+% (3,0) (a=3) serta dua titik fokus merah di P(-5,0) dan Q(5,0) (c=5).
+>
+>
+>
+>
+>
+>
+>
+o>
+Syntax error in expression, or unfinished expression!
+Error in:
+ > ...
+^
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
