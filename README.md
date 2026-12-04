@@ -13,7 +13,7 @@ Repositori ini dibuat untuk memenuhi Tugas Akhir mata kuliah Aplikasi Komputer. 
 * **Dokumen Akhir:** [TugasAplikom1Syhakreva25030630023.pdf](TugasAplikom1Syhakreva25030630023.pdf)
 ### 2. Pengenalan Software Euler Math Toolbox
 - **Dokumen Akhir:** [EMT ALJABAR SYHAKREVA.pdf](EMT%20ALJABAR%20SYHAKREVA.pdf)
-- **File Pendukung:** [EMT%20Pengenalan%20EMT%20Syhakreva.en)](EMT%20Pengenalan%20EMT%20Syhakreva.en) | [Kode LaTeX (`.tex`)](EMT%20ALJABAR%20SYHAKREVA.tex)
+- **File Pendukung:** [EMT Pengenalan EMT Syhakreva.en)](EMT%20Pengenalan%20EMT%20Syhakreva.en) | [Kode LaTeX (`.tex`)](EMT%20ALJABAR%20SYHAKREVA.tex)
 ### 3. Penggunaan Software EMT untuk Aljabar
 - **Dokumen Akhir:** [EMT ALJABAR SYHAKREVA.pdf](EMT%20ALJABAR%20SYHAKREVA.pdf)
 - **File Pendukung:** [Notebook EMT (`.en`)](EMT%20ALJABAR%20SYHAKREVA.en) | [Kode LaTeX (`.tex`)](EMT%20ALJABAR%20SYHAKREVA.tex)
