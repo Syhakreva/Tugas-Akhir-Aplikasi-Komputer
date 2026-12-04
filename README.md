@@ -1,6 +1,6 @@
 # Tugas Akhir Mata Kuliah Aplikasi Komputer
 
-Repositori ini dibuat untuk memenuhi Tugas Akhir mata kuliah Aplikasi Komputer. Di dalamnya tersimpan seluruh hasil pengerjaan menggunakan perangkat lunak Euler Math Toolbox (EMT) beserta hasil konversinya ke dalam format LaTeX, Markdown, dan PDF.
+Repositori ini dibuat untuk memenuhi Tugas Akhir mata kuliah Aplikasi Komputer. Di dalamnya tersimpan seluruh hasil pengerjaan menggunakan perangkat lunak Euler Math Toolbox (EMT) beserta hasil konversinya ke dalam format LaTeX, Markdown, dan PDF, serta folder yang berisi seluruh gambar grafik/plot yang dihasilkan otomatis oleh EMT.
 
 # Identitas Mahasiswa
 * **NAMA**: Syhakreva Tita Arseffa
@@ -8,14 +8,27 @@ Repositori ini dibuat untuk memenuhi Tugas Akhir mata kuliah Aplikasi Komputer. 
 * **Program Studi:** Matematika
 * **Dosen Pengampu:** Drs. Sahid M.Sc.
 
-## Struktur Isi Repositori
-* **File `.en`** — File asli lembar kerja (*notebook*) dari Euler Math Toolbox.
-* **Folder `Images/`** — Kumpulan file gambar grafik/plot yang dihasilkan otomatis oleh EMT.
-* **File `.tex`** — Kode sumber dokumen dalam format LaTeX hasil ekspor dan penyuntingan.
-* **File `.md`** — Dokumen versi Markdown.
-* **File `.pdf`** — Dokumen akhir siap baca hasil kompilasi.
-
 ## Daftar Hasil Pengerjaan Tugas
 ### 1. Pengenalan Software Matematika 
 * **Dokumen Akhir:** [TugasAplikom1Syhakreva25030630023.pdf](TugasAplikom1Syhakreva25030630023.pdf)
-
+### 2. Pengenalan Software Euler Math Toolbox
+- **Dokumen Akhir:** [EMT ALJABAR SYHAKREVA.pdf](EMT%20ALJABAR%20SYHAKREVA.pdf)
+- **File Pendukung:** [Notebook EMT (`.en`)](EMT%20ALJABAR%20SYHAKREVA.en) | [Kode LaTeX (`.tex`)](EMT%20ALJABAR%20SYHAKREVA.tex)
+### 3. Penggunaan Software EMT untuk Aljabar
+- **Dokumen Akhir:** [EMT ALJABAR SYHAKREVA.pdf](EMT%20ALJABAR%20SYHAKREVA.pdf)
+- **File Pendukung:** [Notebook EMT (`.en`)](EMT%20ALJABAR%20SYHAKREVA.en) | [Kode LaTeX (`.tex`)](EMT%20ALJABAR%20SYHAKREVA.tex)
+### 4. Penggunaan Software EMT untuk Plot 2D
+- **Dokumen Akhir:** [EMT ALJABAR SYHAKREVA.pdf](EMT%20ALJABAR%20SYHAKREVA.pdf)
+- **File Pendukung:** [Notebook EMT (`.en`)](EMT%20ALJABAR%20SYHAKREVA.en) | [Kode LaTeX (`.tex`)](EMT%20ALJABAR%20SYHAKREVA.tex)
+### 5. Penggunaan Software EMT untuk Plot 3D
+- **Dokumen Akhir:** [EMT ALJABAR SYHAKREVA.pdf](EMT%20ALJABAR%20SYHAKREVA.pdf)
+- **File Pendukung:** [Notebook EMT (`.en`)](EMT%20ALJABAR%20SYHAKREVA.en) | [Kode LaTeX (`.tex`)](EMT%20ALJABAR%20SYHAKREVA.tex)
+### 6. Menggunakan EMT untuk Kalkulus
+- **Dokumen Akhir:** [EMT ALJABAR SYHAKREVA.pdf](EMT%20ALJABAR%20SYHAKREVA.pdf)
+- **File Pendukung:** [Notebook EMT (`.en`)](EMT%20ALJABAR%20SYHAKREVA.en) | [Kode LaTeX (`.tex`)](EMT%20ALJABAR%20SYHAKREVA.tex)
+### 7. Menggunakan EMT untuk Geometri
+- **Dokumen Akhir:** [EMT ALJABAR SYHAKREVA.pdf](EMT%20ALJABAR%20SYHAKREVA.pdf)
+- **File Pendukung:** [Notebook EMT (`.en`)](EMT%20ALJABAR%20SYHAKREVA.en) | [Kode LaTeX (`.tex`)](EMT%20ALJABAR%20SYHAKREVA.tex)
+### 8. Menggunakan EMT untuk Statistika
+- **Dokumen Akhir:** [EMT ALJABAR SYHAKREVA.pdf](EMT%20ALJABAR%20SYHAKREVA.pdf)
+- **File Pendukung:** [Notebook EMT (`.en`)](EMT%20ALJABAR%20SYHAKREVA.en) | [Kode LaTeX (`.tex`)](EMT%20ALJABAR%20SYHAKREVA.tex)
