@@ -27,8 +27,8 @@ Repositori ini dibuat untuk memenuhi Tugas Akhir mata kuliah Aplikasi Komputer. 
 - **Dokumen Akhir:** 
 - **File Pendukung:** [EMT kalkulus syhakrevaa.en](EMT%20kalkulus%20syhakrevaa.en)
 ### 7. Menggunakan EMT untuk Geometri
-- **Dokumen Akhir:** 
-- **File Pendukung:** [EMT Geometri Syhakreva.en](EMT%20Geometri%20Syhakreva.en)
+- **Dokumen Akhir:** [EMT GEOMETRI.pdf](EMT%20GEOMETRI.pdf) | [TugasAplikom7Syhakreva25030630023.pdf](TugasAplikom7Syhakreva25030630023.pdf)
+- **File Pendukung:** [EMT Geometri Syhakreva.en](EMT%20Geometri%20Syhakreva.en) | [geometri.zip](geometri.zip)
 ### 8. Menggunakan EMT untuk Statistika
 - **Dokumen Akhir:** [EMT STATISTIKA SYHAKREVAA.pdf](EMT%20STATISTIKA%20SYHAKREVAA.pdf) | [TugasAplikom8Syhakreva25030630023.pdf](TugasAplikom8Syhakreva25030630023.pdf)
 - **File Pendukung:** [EMT STATISTIKA SYHAKREVA.en](EMT%20STATISTIKA%20SYHAKREVA.en) | [EMT STATISTIKA SYHAKREVA.tex](EMT%20STATISTIKA%20SYHAKREVA.tex)
