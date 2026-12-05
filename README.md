@@ -21,10 +21,10 @@ Repositori ini dibuat untuk memenuhi Tugas Akhir mata kuliah Aplikasi Komputer. 
 - **Dokumen Akhir:** [TugasAplikom4Syhakreva25030630023.pdf](TugasAplikom4Syhakreva25030630023.pdf)
 - **File Pendukung:** [EMT 2D SYHAKREVA.en](EMT%202D%20SYHAKREVA.en) | [TugasAplikom4Syhakreva25030630023.zip](TugasAplikom4Syhakreva25030630023.zip)
 ### 5. Penggunaan Software EMT untuk Plot 3D
-- **Dokumen Akhir:** | 
+- **Dokumen Akhir:** | [TugasAplikom5Syhakreva25030630023.pdf](TugasAplikom5Syhakreva25030630023.pdf)
 - **File Pendukung:** [EMT 3D SYHAKREVA.en](EMT%203D%20SYHAKREVA.en) | 
 ### 6. Menggunakan EMT untuk Kalkulus
-- **Dokumen Akhir:** |
+- **Dokumen Akhir:** | [TugasAplikom6Syhakreva25030630023.pdf](TugasAplikom6Syhakreva25030630023.pdf)
 - **File Pendukung:** [EMT kalkulus syhakrevaa.en](EMT%20kalkulus%20syhakrevaa.en) | 
 ### 7. Menggunakan EMT untuk Geometri
 - **Dokumen Akhir:** [EMT GEOMETRI.pdf](EMT%20GEOMETRI.pdf) | [TugasAplikom7Syhakreva25030630023.pdf](TugasAplikom7Syhakreva25030630023.pdf)
