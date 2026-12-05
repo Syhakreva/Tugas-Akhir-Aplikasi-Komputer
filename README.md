@@ -15,8 +15,8 @@ Repositori ini dibuat untuk memenuhi Tugas Akhir mata kuliah Aplikasi Komputer. 
 - **Dokumen Akhir:** [Pengenalan Cara Kerja EMT Syhakreva.pdf](Pengenalan%20Cara%20Kerja%20EMT%20Syhakreva.pdf) | [TugasAplikom2Syhakreva25030630023.pdf](TugasAplikom2Syhakreva25030630023.pdf)
 - **File Pendukung:** [EMT Pengenalan EMT Syhakreva.en](EMT%20Pengenalan%20EMT%20Syhakreva.en) | [Pengenalan EMT Syhakreva.tex](Pengenalan%20EMT%20Syhakreva.tex)
 ### 3. Penggunaan Software EMT untuk Aljabar
-- **Dokumen Akhir:** 
-- **File Pendukung:** [EMT ALJABAR SYHAKREVA.en](EMT%20ALJABAR%20SYHAKREVA.en)
+- **Dokumen Akhir:** [TugasAplikom3Syhakreva25030630023.pdf](TugasAplikom3Syhakreva25030630023.pdf)
+- **File Pendukung:** [EMT ALJABAR SYHAKREVA.en](EMT%20ALJABAR%20SYHAKREVA.en) | [aljabar.zip](aljabar.zip)
 ### 4. Penggunaan Software EMT untuk Plot 2D
 - **Dokumen Akhir:** [TugasAplikom4Syhakreva25030630023.pdf](TugasAplikom4Syhakreva25030630023.pdf)
 - **File Pendukung:** [EMT 2D SYHAKREVA.en](EMT%202D%20SYHAKREVA.en) | [TugasAplikom4Syhakreva25030630023.zip](TugasAplikom4Syhakreva25030630023.zip)
