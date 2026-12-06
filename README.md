@@ -21,8 +21,8 @@ Repositori ini dibuat untuk memenuhi Tugas Akhir mata kuliah Aplikasi Komputer. 
 - **Dokumen Akhir:** [TugasAplikom4Syhakreva25030630023.pdf](TugasAplikom4Syhakreva25030630023.pdf)
 - **File Pendukung:** [EMT 2D SYHAKREVA.en](EMT%202D%20SYHAKREVA.en) | [TugasAplikom4Syhakreva25030630023.zip](TugasAplikom4Syhakreva25030630023.zip)
 ### 5. Penggunaan Software EMT untuk Plot 3D
-- **Dokumen Akhir:** | [TugasAplikom5Syhakreva25030630023.pdf](TugasAplikom5Syhakreva25030630023.pdf)
-- **File Pendukung:** [EMT 3D SYHAKREVA.en](EMT%203D%20SYHAKREVA.en) | 
+- **Dokumen Akhir:** [Plot_3D.pdf](Plot_3D.pdf) | [TugasAplikom5Syhakreva25030630023.pdf](TugasAplikom5Syhakreva25030630023.pdf)
+- **File Pendukung:** [EMT 3D SYHAKREVA.en](EMT%203D%20SYHAKREVA.en) | [Plot_3D.zip](Plot_3D.zip)
 ### 6. Menggunakan EMT untuk Kalkulus
 - **Dokumen Akhir:** [kalkulus.pdf](kalkulus.pdf) | [TugasAplikom6Syhakreva25030630023.pdf](TugasAplikom6Syhakreva25030630023.pdf)
 - **File Pendukung:** [EMT kalkulus syhakrevaa.en](EMT%20kalkulus%20syhakrevaa.en) | [kalkulus.zip](kalkulus.zip)
@@ -32,3 +32,4 @@ Repositori ini dibuat untuk memenuhi Tugas Akhir mata kuliah Aplikasi Komputer. 
 ### 8. Menggunakan EMT untuk Statistika
 - **Dokumen Akhir:** [EMT STATISTIKA SYHAKREVAA.pdf](EMT%20STATISTIKA%20SYHAKREVAA.pdf) | [TugasAplikom8Syhakreva25030630023.pdf](TugasAplikom8Syhakreva25030630023.pdf)
 - **File Pendukung:** [EMT STATISTIKA SYHAKREVA.en](EMT%20STATISTIKA%20SYHAKREVA.en) | [EMT STATISTIKA SYHAKREVA.tex](EMT%20STATISTIKA%20SYHAKREVA.tex)
+### 9. Folder Images
