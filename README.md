@@ -34,3 +34,6 @@ Repositori ini dibuat untuk memenuhi Tugas Akhir mata kuliah Aplikasi Komputer. 
 - **File Pendukung:** [EMT STATISTIKA SYHAKREVA.en](EMT%20STATISTIKA%20SYHAKREVA.en) | [EMT STATISTIKA SYHAKREVA.tex](EMT%20STATISTIKA%20SYHAKREVA.tex)
 ### 9. Folder Images
 - [Folder Image Aplikom.zip](Folder%20Image%20Aplikom.zip)
+### 10. File Hasil Belajar Mandiri
+- [Laporan Hasil Belajar.pdf](Laporan%20Hasil%20Belajar.pdf)
+- [Latihan Penggunaan Latex_Syhakreva.pdf](Latihan%20Penggunaan%20Latex_Syhakreva.pdf)
